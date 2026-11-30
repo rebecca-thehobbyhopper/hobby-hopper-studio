@@ -1,0 +1,3057 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#FAF8F5" />
+  <meta name="description" content="The Hobby Hopper editorial and analytics studio" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <title>The Hobby Hopper — Content & Analytics Hub</title>
+
+  <!-- Google Fonts: Fraunces, Plus Jakarta Sans & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            cream: '#FAF8F5',
+            paper: '#FFFFFF',
+            sand: '#F3EFEA',
+            hairline: '#E6DFD5',
+            charcoal: '#1E1C1A',
+            slateMuted: '#6B645C',
+            terracotta: {
+              DEFAULT: '#C85A32',
+              light: '#DF6E45',
+              soft: '#F9ECE6',
+            },
+            sage: {
+              DEFAULT: '#2E6F5E',
+              light: '#3E8B77',
+              soft: '#E9F2EF',
+            },
+            amberWarm: {
+              DEFAULT: '#D98A2B',
+              soft: '#FBF2E4',
+            },
+          },
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #1E1C1A;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .font-editorial {
+      font-family: 'Fraunces', Georgia, serif;
+    }
+    .font-tabular {
+      font-family: 'JetBrains Mono', monospace;
+      font-variant-numeric: tabular-nums;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF8F5;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D6CEC2;
+      border-radius: 9999px;
+    }
+
+    body { padding-bottom: env(safe-area-inset-bottom); }
+    button, input, select, textarea { touch-action: manipulation; }
+    input, select, textarea { font-size: 16px !important; }
+    .hh-manager { position: sticky; top: 84px; z-index: 20; }
+    .hh-modal-backdrop { position: fixed; inset: 0; z-index: 60; background: rgba(30,28,26,.55); display:none; align-items:flex-end; justify-content:center; padding:12px; }
+    .hh-modal-backdrop.open { display:flex; }
+    .hh-modal { width:min(720px,100%); max-height:88dvh; overflow:auto; background:#fff; border:1px solid #E6DFD5; border-radius:24px; padding:20px; box-shadow:0 20px 70px rgba(0,0,0,.2); }
+    .hh-field { width:100%; border:1px solid #E6DFD5; border-radius:12px; padding:11px 12px; background:#FAF8F5; color:#1E1C1A; }
+    .hh-action { border-radius:12px; padding:10px 13px; font-size:12px; font-weight:700; }
+    .hh-primary { background:#1E1C1A; color:#FAF8F5; }
+    .hh-secondary { background:#F3EFEA; color:#1E1C1A; border:1px solid #E6DFD5; }
+    .hh-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    @media(max-width:520px){ .hh-grid{grid-template-columns:1fr;} .hh-manager{top:72px;} }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Sticky Editorial Header & 5-Tab Navigation -->
+  <header class="sticky top-0 z-30 bg-cream/95 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="py-3.5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+        <!-- Publication Brand -->
+        <div class="flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-2xl bg-terracotta text-white flex items-center justify-center shadow-xs shrink-0">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h1 class="font-editorial text-lg sm:text-xl font-bold text-charcoal tracking-tight truncate">
+                  The Hobby Hopper
+                </h1>
+                <span class="hidden sm:inline-block px-2 py-0.5 rounded-full bg-sage-soft text-sage text-[11px] font-semibold">
+                  thehobbyhopper.substack.com
+                </span>
+              </div>
+              <p class="text-xs text-slateMuted truncate">
+                Private local workspace · 100% free &amp; stored on this device
+              </p>
+            </div>
+          </div>
+
+          <span class="lg:hidden text-[11px] font-tabular font-semibold bg-sand border border-hairline px-2.5 py-1 rounded-xl text-slateMuted shrink-0">
+            Nov 2026
+          </span>
+        </div>
+
+        <!-- 5 Navigation Tabs -->
+        <nav class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1 lg:pb-0">
+          <button onclick="switchTab('overview')" id="tab-btn-overview" class="nav-tab px-3.5 py-2 rounded-xl text-xs font-semibold transition shrink-0 bg-charcoal text-cream shadow-2xs">
+            1. Overview &amp; Audience
+          </button>
+          <button onclick="switchTab('notes')" id="tab-btn-notes" class="nav-tab px-3.5 py-2 rounded-xl text-xs font-semibold transition shrink-0 bg-sand text-slateMuted hover:text-charcoal">
+            2. Notes Analytics &amp; Explorer
+          </button>
+          <button onclick="switchTab('calendar')" id="tab-btn-calendar" class="nav-tab px-3.5 py-2 rounded-xl text-xs font-semibold transition shrink-0 bg-sand text-slateMuted hover:text-charcoal">
+            3. Calendar &amp; Idea Bank
+          </button>
+          <button onclick="switchTab('articles')" id="tab-btn-articles" class="nav-tab px-3.5 py-2 rounded-xl text-xs font-semibold transition shrink-0 bg-sand text-slateMuted hover:text-charcoal">
+            4. Full Articles (<span id="articles-tab-count">0</span>)
+          </button>
+          <button onclick="switchTab('playbook')" id="tab-btn-playbook" class="nav-tab px-3.5 py-2 rounded-xl text-xs font-semibold transition shrink-0 bg-sand text-slateMuted hover:text-charcoal">
+            5. Strategy Playbook
+          </button>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Banner -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-300">
+    <div class="bg-charcoal text-cream px-4 py-3 rounded-2xl shadow-xl border border-white/10 flex items-center gap-2.5 text-xs sm:text-sm font-medium">
+      <span class="w-5 h-5 rounded-full bg-sage text-white flex items-center justify-center text-xs font-bold">✓</span>
+      <span id="toast-msg">Copied to clipboard</span>
+    </div>
+  </div>
+
+  <!-- LOCAL DATA MANAGER: all editorial data is stored on this device -->
+  <div class="hh-manager max-w-7xl w-full mx-auto px-4 sm:px-6 pt-3">
+    <div class="bg-paper border border-hairline rounded-2xl p-3 flex flex-wrap items-center gap-2 shadow-sm">
+      <span class="text-xs font-bold text-charcoal mr-auto">Your workspace <span id="hh-save-status" class="font-normal text-sage">· local storage ready</span></span>
+      <button class="hh-action hh-primary" onclick="hhOpenSmartImporter()">Import Files / Screenshot</button>
+      <button class="hh-action hh-primary" onclick="hhOpenForm('note')">＋ Add Note</button>
+      <button class="hh-action hh-primary" onclick="hhOpenForm('article')">＋ Add Article</button>
+      <button class="hh-action hh-secondary" onclick="hhOpenForm('note-stats')">Update Note stats</button>
+      <button class="hh-action hh-secondary" onclick="hhOpenForm('stats')">Update article stats</button>
+      <button class="hh-action hh-secondary" onclick="hhShowReminders()">Reminders <span id="hh-reminder-count"></span></button>
+      <button class="hh-action hh-secondary" onclick="hhExportBackup()">Backup</button>
+      <button class="hh-action hh-secondary" onclick="document.getElementById('hh-import-file').click()">Restore</button>
+      <input id="hh-import-file" type="file" accept=".json,application/json" hidden onchange="hhImportBackup(event)" />
+    </div>
+  </div>
+
+  <div id="hh-modal" class="hh-modal-backdrop" onclick="if(event.target===this)hhCloseModal()">
+    <div class="hh-modal">
+      <div class="flex items-center justify-between gap-3 mb-4"><h2 id="hh-modal-title" class="font-editorial text-xl font-bold">Add content</h2><button class="hh-action hh-secondary" onclick="hhCloseModal()">Close</button></div>
+      <div id="hh-modal-content"></div>
+    </div>
+  </div>
+
+  <!-- MAIN WORKSPACE -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-6 space-y-6">
+
+    <!-- TAB 1: OVERVIEW & AUDIENCE -->
+    <section id="view-overview" class="space-y-6">
+      <div class="bg-paper border border-hairline rounded-3xl p-5 sm:p-6 shadow-2xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-hairline pb-3.5">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider font-bold text-terracotta">Publication Health Snapshot</span>
+            <h2 class="font-editorial text-xl sm:text-2xl font-bold text-charcoal">Executive Substack Overview</h2>
+          </div>
+          <span id="overview-snapshot-badge" class="text-xs text-slateMuted bg-sand px-3 py-1.5 rounded-xl border border-hairline font-medium">
+            Import a dashboard JSON or starter archive to populate
+          </span>
+        </div>
+
+        <div id="executive-overview-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+        <div id="overview-audience-summary" class="text-xs text-slateMuted flex flex-wrap items-center justify-between gap-2 pt-1"></div>
+      </div>
+
+      <div class="bg-paper border border-hairline rounded-3xl p-5 sm:p-6 shadow-2xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-hairline pb-3.5">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider font-bold text-sage">Live Computed from Dataset</span>
+            <h2 class="font-editorial text-xl font-bold text-charcoal">
+              Substack Notes Performance (<span id="ov-pub-count">0</span> Published)
+            </h2>
+          </div>
+          <span class="text-xs text-amberWarm bg-amberWarm-soft px-3 py-1.5 rounded-xl border border-amberWarm/25 font-semibold">
+            Excludes Pending Notes
+          </span>
+        </div>
+
+        <div id="overview-notes-kpis" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-3"></div>
+      </div>
+
+      <div class="bg-paper border border-hairline rounded-3xl p-5 sm:p-6 shadow-2xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-hairline pb-3.5">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider font-bold text-terracotta">Live Computed from Issue Stats</span>
+            <h2 class="font-editorial text-xl font-bold text-charcoal">
+              Newsletter Articles Performance (<span id="ov-art-count">0</span> Tracked)
+            </h2>
+          </div>
+          <span id="ov-art-badge" class="text-xs text-sage bg-sage-soft px-3 py-1.5 rounded-xl border border-sage/25 font-semibold">
+            Across 0 Issues
+          </span>
+        </div>
+
+        <div id="overview-articles-kpis" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3"></div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+        <div class="bg-paper border border-hairline rounded-3xl p-5 sm:p-6 shadow-2xs flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-editorial text-lg font-bold text-charcoal">90-Day New Subscriber Sources</h3>
+              <span class="font-tabular text-xs font-bold bg-sage-soft text-sage px-2.5 py-1 rounded-lg">Your snapshot</span>
+            </div>
+            <p class="text-xs text-slateMuted mt-0.5">Your acquisition sources will appear when you add a snapshot</p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 items-center gap-4">
+            <div class="relative h-56 w-full">
+              <canvas id="chart-subs-source"></canvas>
+            </div>
+            <div id="legend-subs-source" class="space-y-2 text-xs"></div>
+          </div>
+        </div>
+
+        <div class="bg-paper border border-hairline rounded-3xl p-5 sm:p-6 shadow-2xs flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="font-editorial text-lg font-bold text-charcoal">90-Day Unique Visitors Traffic</h3>
+              <span class="font-tabular text-xs font-bold bg-terracotta-soft text-terracotta px-2.5 py-1 rounded-lg">Your snapshot</span>
+            </div>
+            <p class="text-xs text-slateMuted mt-0.5">Traffic sources from your audience snapshot</p>
+          </div>
+
+          <div class="relative h-60 w-full">
+            <canvas id="chart-traffic-sources"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-paper border border-hairline rounded-3xl p-5 sm:p-6 shadow-2xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="font-editorial text-lg sm:text-xl font-bold text-charcoal">
+              Notes Trajectory: Impressions vs. Interactions &amp; Engagement Rate
+            </h3>
+            <p class="text-xs text-slateMuted mt-0.5">
+              Explore how your Notes evolve over time as you add statistics
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="toggleTrajectoryMetric('interactions')" id="traj-btn-interactions" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-charcoal text-cream transition">
+              Impressions + Interactions
+            </button>
+            <button onclick="toggleTrajectoryMetric('rate')" id="traj-btn-rate" class="px-3 py-1.5 rounded-xl text-xs font-semibold bg-sand text-slateMuted hover:text-charcoal transition">
+              Impressions + Eng. Rate %
+            </button>
+          </div>
+        </div>
+
+        <div class="relative h-72 sm:h-80 w-full">
+          <canvas id="chart-notes-trajectory"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: NOTES ANALYTICS & EXPLORER -->
+    <section id="view-notes" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-7 bg-paper border border-hairline rounded-3xl p-5 sm:p-6 shadow-2xs space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h2 class="font-editorial text-lg sm:text-xl font-bold text-charcoal">Performance by Content Theme</h2>
+              <p class="text-xs text-slateMuted">Average performance across your published Notes</p>
+            </div>
+          </div>
+
+          <div class="relative h-64 w-full">
+            <canvas id="chart-theme-breakdown"></canvas>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs border-collapse">
+              <thead>
+                <tr class="border-b border-hairline text-slateMuted">
+                  <th class="py-2 pr-2 font-semibold">Theme Bucket</th>
+                  <th class="py-2 px-2 font-semibold text-right">Notes</th>
+                  <th class="py-2 px-2 font-semibold text-right">Avg Impr</th>
+                  <th class="py-2 px-2 font-semibold text-right">Avg Inter</th>
+                  <th class="py-2 px-2 font-semibold text-right">Eng. Rate</th>
+                  <th class="py-2 pl-2 font-semibold text-right">New Subs</th>
+                </tr>
+              </thead>
+              <tbody id="theme-summary-tbody" class="divide-y divide-hairline/60 font-tabular"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 space-y-6">
+          <div class="bg-paper border border-hairline rounded-3xl p-5 sm:p-6 shadow-2xs space-y-4">
+            <div>
+              <h3 class="font-editorial text-lg font-bold text-charcoal">Audience Reach &amp; Discovery Surfaces</h3>
+              <p class="text-xs text-slateMuted">Compare connected and unconnected readers</p>
+            </div>
+            <div id="audience-reach-bars" class="space-y-2.5 text-xs"></div>
+            <div class="pt-3 border-t border-hairline">
+              <p class="text-[11px] uppercase tracking-wider font-bold text-slateMuted mb-2.5">Views by Substack Surface</p>
+              <div id="discovery-surfaces-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-xs"></div>
+            </div>
+          </div>
+
+          <div class="bg-paper border border-hairline rounded-3xl p-5 sm:p-6 shadow-2xs space-y-3">
+            <div>
+              <h3 class="font-editorial text-lg font-bold text-charcoal">Posting Window Insights (CET)</h3>
+              <p class="text-xs text-slateMuted">Average interactions by weekday</p>
+            </div>
+            <div id="weekday-bars" class="space-y-2 text-xs"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-paper border border-hairline rounded-3xl p-5 sm:p-6 shadow-2xs space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+          <div>
+            <h2 class="font-editorial text-xl font-bold text-charcoal">Complete Notes Library</h2>
+            <p class="text-xs text-slateMuted">Click any row to open the full untruncated note text, stat history, audience breakdown, and copy button</p>
+          </div>
+          <span id="notes-filter-count" class="font-tabular text-xs font-semibold bg-sand border border-hairline px-3 py-1.5 rounded-xl text-charcoal self-start md:self-auto">
+            Showing your Notes
+          </span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 bg-cream p-3.5 rounded-2xl border border-hairline">
+          <input type="text" id="notes-search" oninput="renderNotesTable()" placeholder="Search hook, text, or hobby..." class="px-3.5 py-2 bg-paper border border-hairline rounded-xl text-xs text-charcoal focus:outline-none focus:border-terracotta" />
+          <select id="notes-status-filter" onchange="renderNotesTable()" class="px-3 py-2 bg-paper border border-hairline rounded-xl text-xs font-medium text-charcoal focus:outline-none focus:border-terracotta">
+            <option value="ALL">Status: All</option>
+            <option value="published">Published Only</option>
+            <option value="pending_stats">Pending Stats Only</option>
+          </select>
+          <select id="notes-theme-filter" onchange="renderNotesTable()" class="px-3 py-2 bg-paper border border-hairline rounded-xl text-xs font-medium text-charcoal focus:outline-none focus:border-terracotta">
+            <option value="ALL">Theme: All Themes</option>
+          </select>
+          <select id="notes-sort" onchange="renderNotesTable()" class="px-3 py-2 bg-paper border border-hairline rounded-xl text-xs font-medium text-charcoal focus:outline-none focus:border-terracotta">
+            <option value="date-desc">Sort: Newest First</option>
+            <option value="date-asc">Sort: Oldest First</option>
+            <option value="impressions">Sort: Highest Impressions</option>
+            <option value="interactions">Sort: Highest Interactions</option>
+            <option value="engRate">Sort: Highest Eng. Rate %</option>
+            <option value="comments">Sort: Most Comments</option>
+            <option value="linkClicks">Sort: Most Link Clicks</option>
+            <option value="subs">Sort: Most New Subs</option>
+          </select>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-hairline text-slateMuted uppercase tracking-wider text-[11px]">
+                <th class="py-3 pr-3 font-semibold">Date / Time</th>
+                <th class="py-3 px-3 font-semibold">Hook &amp; Theme</th>
+                <th class="py-3 px-2 font-semibold text-right">Impr.</th>
+                <th class="py-3 px-2 font-semibold text-right">Inter.</th>
+                <th class="py-3 px-2 font-semibold text-right">Eng %</th>
+                <th class="py-3 px-2 font-semibold text-right">♥</th>
+                <th class="py-3 px-2 font-semibold text-right">💬</th>
+                <th class="py-3 px-2 font-semibold text-right">↻</th>
+                <th class="py-3 px-2 font-semibold text-right">Clicks</th>
+                <th class="py-3 pl-2 font-semibold text-right">Subs</th>
+              </tr>
+            </thead>
+            <tbody id="notes-table-body" class="divide-y divide-hairline"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CONTENT CALENDAR & PEER-TO-PEER IDEA BANK -->
+    <section id="view-calendar" class="hidden space-y-6">
+      <div class="bg-paper border border-hairline rounded-3xl p-5 sm:p-6 shadow-2xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider font-bold text-terracotta">Editorial Schedule</span>
+            <h2 class="font-editorial text-xl font-bold text-charcoal">Content Calendar (Oct – Dec 2026)</h2>
+            <p class="text-xs text-slateMuted">Click any Note or Issue pill to read the full text. Includes recommended December 2026 cadence.</p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <button onclick="setCalendarMonth('2026-10')" id="cal-btn-2026-10" class="cal-month-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-sand text-slateMuted hover:text-charcoal transition">Oct 2026</button>
+            <button onclick="setCalendarMonth('2026-11')" id="cal-btn-2026-11" class="cal-month-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-charcoal text-cream transition">Nov 2026</button>
+            <button onclick="setCalendarMonth('2026-12')" id="cal-btn-2026-12" class="cal-month-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-sand text-slateMuted hover:text-charcoal transition">Dec 2026 (Plan)</button>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-4 text-xs pt-1">
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-terracotta"></span> Newsletter Article</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-sage"></span> Published Note</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amberWarm"></span> Pending Stats Note</span>
+          <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full border border-dashed border-charcoal bg-sand"></span> Suggested Dec Slot</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <div class="min-w-[680px]">
+            <div class="grid grid-cols-7 gap-1.5 text-center text-[11px] font-bold text-slateMuted uppercase tracking-wider pb-2">
+              <div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div><div>Sun</div>
+            </div>
+            <div id="calendar-grid" class="grid grid-cols-7 gap-1.5"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-paper border border-hairline rounded-3xl p-5 sm:p-6 shadow-2xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-hairline pb-4">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider font-bold text-sage">Peer-to-Peer Voice · Ready to Copy</span>
+            <h2 class="font-editorial text-xl font-bold text-charcoal">Your Substack Notes Idea Bank</h2>
+            <p class="text-xs text-slateMuted">Written in your warm, curious, conversational voice—grounded in your real hobbies and proven high-converting formats.</p>
+          </div>
+        </div>
+
+        <div id="idea-bank-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+    </section>
+
+    <!-- TAB 4: FULL ARTICLES ARCHIVE -->
+    <section id="view-articles" class="hidden space-y-6">
+      <div class="bg-paper border border-hairline rounded-3xl p-5 sm:p-6 shadow-2xs space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <span class="text-[11px] uppercase tracking-wider font-bold text-terracotta">Your publication archive</span>
+            <h2 class="font-editorial text-xl sm:text-2xl font-bold text-charcoal">Complete Newsletter Archive</h2>
+            <p class="text-xs text-slateMuted">Every issue with complete untruncated text, hobby metadata, format, cost tier, and word count.</p>
+          </div>
+          <div class="flex items-center gap-2 font-tabular text-xs">
+            <span class="bg-cream border border-hairline px-3 py-1.5 rounded-xl font-semibold">Articles</span>
+            <span id="articles-total-words" class="bg-sage-soft text-sage px-3 py-1.5 rounded-xl font-semibold">0 Words</span>
+          </div>
+        </div>
+
+        <div id="tab4-articles-kpis" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5"></div>
+
+        <div class="relative h-48 w-full">
+          <canvas id="chart-articles-words"></canvas>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 bg-cream p-3.5 rounded-2xl border border-hairline">
+          <input type="text" id="articles-search" oninput="renderArticlesGrid()" placeholder="Search title, hobby, or text..." class="px-3.5 py-2 bg-paper border border-hairline rounded-xl text-xs text-charcoal focus:outline-none focus:border-terracotta" />
+          <select id="articles-category-filter" onchange="renderArticlesGrid()" class="px-3 py-2 bg-paper border border-hairline rounded-xl text-xs font-medium text-charcoal focus:outline-none focus:border-terracotta">
+            <option value="ALL">Category: All Categories</option>
+          </select>
+          <select id="articles-sort" onchange="renderArticlesGrid()" class="px-3 py-2 bg-paper border border-hairline rounded-xl text-xs font-medium text-charcoal focus:outline-none focus:border-terracotta">
+            <option value="num-desc" id="sort-opt-num-desc">Order: Latest Issue</option>
+            <option value="num-asc" id="sort-opt-num-asc">Order: Chronological</option>
+            <option value="open-desc">Stats: Highest Open Rate %</option>
+            <option value="views-desc">Stats: Most Views</option>
+            <option value="subs-desc">Stats: Most New Subs</option>
+            <option value="words-desc">Length: Longest First</option>
+            <option value="words-asc">Length: Shortest First</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- TAB 5: STRATEGY & ACTIONABLE PLAYBOOK -->
+    <section id="view-playbook" class="hidden space-y-6">
+      <div class="bg-charcoal text-cream rounded-3xl p-6 sm:p-8 shadow-sm space-y-3">
+        <span class="text-xs uppercase tracking-wider font-bold text-amberWarm">Data-Backed Growth Engine</span>
+        <h2 class="font-editorial text-2xl sm:text-3xl font-bold">The Hobby Hopper Substack Playbook</h2>
+        <p class="text-sm text-cream/80 max-w-3xl leading-relaxed">
+          Your playbook updates from the Notes and statistics you add to this workspace.
+        </p>
+      </div>
+
+      <div id="playbook-cards" class="grid grid-cols-1 md:grid-cols-2 gap-5"></div>
+    </section>
+
+  </main>
+
+  <!-- FULL-TEXT READER MODAL (ARTICLES & NOTES) -->
+  <div id="reader-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-charcoal/60 backdrop-blur-xs p-3 sm:p-6" onclick="closeReaderModal(event)">
+    <div class="bg-paper w-full max-w-3xl rounded-3xl border border-hairline shadow-2xl overflow-hidden max-h-[90vh] flex flex-col" onclick="event.stopPropagation()">
+      <div class="px-5 sm:px-6 py-4 bg-cream border-b border-hairline flex items-start justify-between gap-4">
+        <div class="space-y-1 min-w-0">
+          <div id="modal-badges" class="flex items-center gap-2 flex-wrap"></div>
+          <h3 id="modal-title" class="font-editorial text-xl sm:text-2xl font-bold text-charcoal leading-snug">Title</h3>
+          <p id="modal-subtitle" class="text-xs text-slateMuted">Metadata</p>
+        </div>
+
+        <button onclick="forceCloseReaderModal()" class="p-2 rounded-xl bg-sand hover:bg-hairline text-charcoal transition shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div id="modal-metrics-bar" class="px-5 sm:px-6 py-3 bg-sand/60 border-b border-hairline hidden"></div>
+
+      <div class="p-5 sm:p-7 overflow-y-auto flex-1">
+        <div id="modal-body" class="text-sm sm:text-base text-charcoal leading-relaxed whitespace-pre-line font-normal"></div>
+      </div>
+
+      <div class="px-5 sm:px-6 py-3.5 bg-cream border-t border-hairline flex items-center justify-between gap-3">
+        <a id="modal-external-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden text-xs font-semibold text-terracotta hover:underline">
+          Open on Substack ↗
+        </a>
+        <div class="flex items-center gap-2 ml-auto">
+          <button onclick="deleteCurrentReaderItem()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-amberWarm-soft hover:bg-amberWarm/20 text-amberWarm border border-amberWarm/30 text-xs font-semibold transition">
+            <span>Delete Entry</span>
+          </button>
+          <button onclick="copyModalBody()" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-terracotta hover:bg-terracotta-light text-white text-xs font-semibold transition">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>Copy Full Text</span>
+          </button>
+          <button onclick="forceCloseReaderModal()" class="px-4 py-2 rounded-xl bg-sand hover:bg-hairline text-charcoal text-xs font-semibold transition">
+            Close
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 100% Free Client-Side Libraries (Open-Source BSD/Apache/MIT via jsDelivr, Zero API Keys) -->
+  <script src="https://cdn.jsdelivr.net/npm/mammoth@1.8.0/mammoth.browser.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
+
+  <!-- COMPLETE UNTRUNCATED DATA & ANALYTICS ENGINE -->
+  <script>
+    const NOTES_DATA = [];
+    const ARTICLES_DATA = [];
+    const IDEA_BANK_DATA = [];
+    const SUBSCRIBER_SOURCES = [];
+    const TRAFFIC_SOURCES = [];
+    let PUBLICATION_SNAPSHOT = null;
+    let PUBLICATION_HISTORY = [];
+
+    function getPublishedNotes() {
+      return NOTES_DATA.filter((n) => n.status === "published" && n.metrics && n.metrics.impressions !== null);
+    }
+
+    function mapThemeBucket(category) {
+      const c = (category || "").toLowerCase();
+      if (c.includes("rabbit hole")) return "Curated Rabbit Holes";
+      if (c.includes("astrology")) return "Astrology Series";
+      if (c.includes("curiosity club")) return "20-Min Curiosity Club";
+      if (c.includes("curated list") || c.includes("archive recap")) return "Curated Lists & Recaps";
+      if (c.includes("humor") || c.includes("metaphor")) return "Humor & Metaphors";
+      if (c.includes("personal") || c.includes("reflection") || c.includes("lifestyle") || c.includes("culture") || c.includes("solo") || c.includes("digital")) {
+        return "Personal & Reflections";
+      }
+      return "Newsletter Promo";
+    }
+
+    function computeNotesSummary() {
+      const pub = getPublishedNotes();
+      const count = pub.length;
+      const sum = (key) => pub.reduce((acc, n) => acc + (Number(n.metrics[key]) || 0), 0);
+
+      const impressions = sum("impressions");
+      const interactions = sum("totalInteractions");
+      const likes = sum("likes");
+      const comments = sum("comments");
+      const restacks = sum("restacks");
+      const shares = sum("shares");
+      const profileVisits = sum("profileVisits");
+      const linkClicks = sum("linkClicks");
+      const saves = sum("saves");
+      const newFreeSubs = sum("newFreeSubs");
+      const newPaidSubs = sum("newPaidSubs");
+
+      const overallEngRate = impressions > 0 ? ((interactions / impressions) * 100).toFixed(2) : "0.00";
+      const avgPerNoteEngRate =
+        count > 0
+          ? (
+              pub.reduce((acc, n) => acc + (n.metrics.impressions > 0 ? (n.metrics.totalInteractions / n.metrics.impressions) * 100 : 0), 0) /
+              count
+            ).toFixed(2)
+          : "0.00";
+
+      return {
+        count,
+        impressions,
+        interactions,
+        overallEngRate,
+        avgPerNoteEngRate,
+        likes,
+        comments,
+        restacks,
+        shares,
+        profileVisits,
+        linkClicks,
+        saves,
+        newFreeSubs,
+        newPaidSubs
+      };
+    }
+
+    function computeArticlesSummary() {
+      const tracked = ARTICLES_DATA.filter((a) => a.latestStats && (
+        Number(a.latestStats.views) > 0 ||
+        Number(a.latestStats.recipients) > 0 ||
+        Number(a.latestStats.openRate) > 0 ||
+        Number(a.latestStats.likes) > 0 ||
+        Number(a.latestStats.comments) > 0 ||
+        Number(a.latestStats.newSubscribers) > 0
+      ));
+      const count = tracked.length;
+      const sum = (key) => tracked.reduce((acc, a) => acc + (Number(a.latestStats?.[key]) || 0), 0);
+
+      const views = sum("views");
+      const recipients = sum("recipients");
+      const likes = sum("likes");
+      const comments = sum("comments");
+      const newSubscribers = sum("newSubscribers");
+      const interactions = likes + comments;
+
+      const withOpenRate = tracked.filter((a) => Number(a.latestStats?.openRate) > 0);
+      const avgOpenRate = withOpenRate.length > 0
+        ? (withOpenRate.reduce((acc, a) => acc + Number(a.latestStats.openRate), 0) / withOpenRate.length).toFixed(2)
+        : "0.00";
+      const weightedOpenRate = recipients > 0
+        ? (tracked.reduce((acc, a) => acc + ((Number(a.latestStats?.openRate) || 0) * (Number(a.latestStats?.recipients) || 0)), 0) / recipients).toFixed(2)
+        : avgOpenRate;
+
+      const engRate = views > 0 ? ((interactions / views) * 100).toFixed(2) : "0.00";
+
+      return {
+        totalArticles: ARTICLES_DATA.length,
+        trackedCount: count,
+        views,
+        recipients,
+        avgOpenRate,
+        weightedOpenRate,
+        hasOpenRates: withOpenRate.length > 0,
+        likes,
+        comments,
+        interactions,
+        engRate,
+        newSubscribers
+      };
+    }
+
+    let currentTab = "overview";
+    let trajectoryMode = "interactions";
+    let currentCalendarMonth = "2026-11";
+    let currentModalCopyText = "";
+    let currentReaderItem = null; // { kind: "article" | "note", idOrNum: ... }
+
+    let chartSubsInstance = null;
+    let chartTrafficInstance = null;
+    let chartTrajInstance = null;
+    let chartThemeInstance = null;
+    let chartWordsInstance = null;
+
+    function switchTab(tab) {
+      currentTab = tab;
+      ["overview", "notes", "calendar", "articles", "playbook"].forEach((t) => {
+        document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tab);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (btn) {
+          btn.className =
+            t === tab
+              ? "nav-tab px-3.5 py-2 rounded-xl text-xs font-semibold transition shrink-0 bg-charcoal text-cream shadow-2xs"
+              : "nav-tab px-3.5 py-2 rounded-xl text-xs font-semibold transition shrink-0 bg-sand text-slateMuted hover:text-charcoal";
+        }
+      });
+
+      if (tab === "notes") {
+        renderNotesAnalytics();
+        renderNotesTable();
+      } else if (tab === "calendar") {
+        renderCalendar();
+        renderIdeaBank();
+      } else if (tab === "articles") {
+        renderArticlesSection();
+      } else if (tab === "playbook") {
+        renderPlaybook();
+      }
+    }
+
+    let toastTimeout = null;
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      document.getElementById("toast-msg").textContent = msg;
+      el.classList.remove("opacity-0", "translate-y-2");
+      el.classList.add("opacity-100", "translate-y-0");
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.classList.remove("opacity-100", "translate-y-0");
+        el.classList.add("opacity-0", "translate-y-2");
+      }, 2500);
+    }
+
+    function copyTextToClipboard(text, label = "Copied to clipboard") {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(label);
+      } catch (e) {
+        showToast("Unable to copy automatically");
+      } finally {
+        document.body.removeChild(ta);
+      }
+    }
+
+    function renderOverview() {
+      const s = computeNotesSummary();
+      document.getElementById("ov-pub-count").textContent = s.count;
+
+      const snap = PUBLICATION_SNAPSHOT || {};
+      const ov = snap.overview || {};
+      const g90 = snap.analytics_90d || {};
+      const badgeEl = document.getElementById("overview-snapshot-badge");
+      if (badgeEl) {
+        badgeEl.textContent = snap.snapshot_date
+          ? `Snapshot: ${snap.snapshot_date} · ${snap.publication || "The Hobby Hopper"}`
+          : "Import a dashboard JSON or starter archive to populate";
+      }
+
+      const totalSubs = ov.total_subscribers ?? null;
+      const subsPrev = ov.subscribers_previous ?? null;
+      const subsGrowth = ov.subscribers_growth_pct ?? (totalSubs !== null && subsPrev ? (((totalSubs - subsPrev) / subsPrev) * 100).toFixed(1) : null);
+      const followersAllTime = ov.total_followers_all_time ?? null;
+
+      const views1y = ov.views_1y ?? null;
+      const views1yPrev = ov.views_1y_previous ?? null;
+      const views1yGrowth = ov.views_1y_growth_pct ?? (views1y !== null && views1yPrev ? (((views1y - views1yPrev) / views1yPrev) * 100).toFixed(1) : null);
+
+      const pledgedArr = ov.pledged_annualized_revenue_usd ?? null;
+
+      const newSubs90d =
+        g90.new_subscribers_total ??
+        (g90.new_subscribers_by_source
+          ? Object.entries(g90.new_subscribers_by_source)
+              .filter(([k]) => k !== "substack_network_total")
+              .reduce((acc, [, v]) => acc + (Number(v) || 0), 0)
+          : SUBSCRIBER_SOURCES.length
+          ? SUBSCRIBER_SOURCES.reduce((acc, x) => acc + (Number(x.count) || 0), 0)
+          : null);
+
+      const visitors90d =
+        g90.unique_visitors_total ??
+        (Array.isArray(g90.traffic_by_source) && g90.traffic_by_source.length
+          ? g90.traffic_by_source.reduce((acc, x) => acc + (Number(x.users) || 0), 0)
+          : TRAFFIC_SOURCES.length
+          ? TRAFFIC_SOURCES.reduce((acc, x) => acc + (Number(x.visitors) || 0), 0)
+          : null);
+
+      const latestArt = ARTICLES_DATA.length
+        ? [...ARTICLES_DATA].sort((a, b) => (Number(b.num) || 0) - (Number(a.num) || 0))[0]
+        : null;
+      const snapPost = Array.isArray(snap.posts) && snap.posts.length ? snap.posts[0] : null;
+
+      const latestNum = latestArt ? `#${latestArt.num}` : snapPost ? "Featured" : "#21";
+      const latestTitle = latestArt ? latestArt.title : snapPost ? snapPost.title : "Your latest article";
+      const latestStats = latestArt?.latestStats || null;
+      const latestLine1 = latestStats
+        ? `${latestStats.views ?? 0} views · ♥ ${latestStats.likes ?? 0} · 💬 ${latestStats.comments ?? 0}`
+        : snapPost
+        ? `${snapPost.views ?? 0} views · ♥ ${snapPost.likes ?? 0} · 💬 ${snapPost.comments ?? 0}`
+        : "Import article statistics";
+      const latestLine2 = latestStats
+        ? `+${latestStats.newSubscribers ?? 0} subs · ${latestStats.openRate ?? 0}% open`
+        : snapPost
+        ? `+${snapPost.new_free_subscribers ?? 0} free subs · ${snapPost.open_rate_pct ?? 0}% open`
+        : "Your article metrics will appear here";
+
+      const cardsHtml = `
+        <div class="bg-cream border border-hairline rounded-2xl p-3.5">
+          <p class="text-xs text-slateMuted font-medium">Total Subscribers</p>
+          <p class="font-tabular text-2xl font-bold text-charcoal mt-1">${totalSubs !== null ? Number(totalSubs).toLocaleString() : "—"}</p>
+          <p class="text-[11px] font-semibold text-sage mt-1">${
+            subsGrowth !== null
+              ? `↑ ${subsGrowth}%${subsPrev !== null ? ` (from ${subsPrev})` : ""}${followersAllTime !== null ? ` · ${followersAllTime} followers` : ""}`
+              : "Add your subscriber snapshot"
+          }</p>
+        </div>
+        <div class="bg-cream border border-hairline rounded-2xl p-3.5">
+          <p class="text-xs text-slateMuted font-medium">1-Year Total Views</p>
+          <p class="font-tabular text-2xl font-bold text-charcoal mt-1">${views1y !== null ? Number(views1y).toLocaleString() : "—"}</p>
+          <p class="text-[11px] font-semibold text-sage mt-1">${
+            views1yGrowth !== null
+              ? `↑ ${views1yGrowth}%${views1yPrev !== null ? ` (from ${Number(views1yPrev).toLocaleString()})` : ""}`
+              : "Add your traffic snapshot"
+          }</p>
+        </div>
+        <div class="bg-cream border border-hairline rounded-2xl p-3.5">
+          <p class="text-xs text-slateMuted font-medium">Pledged ARR</p>
+          <p class="font-tabular text-2xl font-bold text-terracotta mt-1">${pledgedArr !== null ? `$${Number(pledgedArr).toLocaleString()}` : "—"}</p>
+          <p class="text-[11px] text-slateMuted mt-1">Annualized pledges</p>
+        </div>
+        <div class="bg-cream border border-hairline rounded-2xl p-3.5">
+          <p class="text-xs text-slateMuted font-medium">90-Day New Subs</p>
+          <p class="font-tabular text-2xl font-bold text-charcoal mt-1">${newSubs90d !== null ? `+${Number(newSubs90d).toLocaleString()}` : "—"}</p>
+          <p class="text-[11px] font-semibold text-sage mt-1">${newSubs90d !== null ? "Last 90 days attribution" : "Calculated from your imported data"}</p>
+        </div>
+        <div class="bg-cream border border-hairline rounded-2xl p-3.5">
+          <p class="text-xs text-slateMuted font-medium">90-Day Visitors</p>
+          <p class="font-tabular text-2xl font-bold text-charcoal mt-1">${visitors90d !== null ? Number(visitors90d).toLocaleString() : "—"}</p>
+          <p class="text-[11px] text-slateMuted mt-1">Unique readers</p>
+        </div>
+        <div class="bg-terracotta-soft border border-terracotta/25 rounded-2xl p-3.5">
+          <p class="text-xs text-terracotta font-semibold">Latest Issue (${escapeHTML(latestNum)})</p>
+          <p class="font-editorial text-sm font-bold text-charcoal mt-1 truncate">${escapeHTML(latestTitle)}</p>
+          <p class="font-tabular text-[11px] text-charcoal/80 mt-1">${escapeHTML(latestLine1)}</p>
+          <p class="font-tabular text-[11px] font-semibold text-sage">${escapeHTML(latestLine2)}</p>
+        </div>
+      `;
+
+      const gridEl = document.getElementById("executive-overview-grid");
+      if (gridEl) gridEl.innerHTML = cardsHtml;
+
+      const audSumEl = document.getElementById("overview-audience-summary");
+      const topCountries = ov.audience_locations?.top_countries;
+      if (audSumEl) {
+        if (Array.isArray(topCountries) && topCountries.length) {
+          const cCount = ov.audience_locations?.countries_count ?? "";
+          const cText = topCountries.map((c) => `${c.country} (${c.subscribers}${c.share_pct ? `, ${c.share_pct}%` : ""})`).join(" · ");
+          audSumEl.innerHTML = `<span><strong class="text-charcoal">Top Countries${cCount ? ` (${cCount} total)` : ""}:</strong> ${escapeHTML(cText)}</span><span class="font-tabular">${PUBLICATION_HISTORY.length} snapshot(s) saved</span>`;
+        } else {
+          audSumEl.innerHTML = `<span>Import a dashboard JSON to populate audience geography &amp; growth sources.</span><span class="font-tabular">${PUBLICATION_HISTORY.length} snapshot(s) saved</span>`;
+        }
+      }
+
+      const avgImpr = s.count > 0 ? Math.round(s.impressions / s.count) : 0;
+      const avgInter = s.count > 0 ? (s.interactions / s.count).toFixed(1) : "0.0";
+      const avgComments = s.count > 0 ? (s.comments / s.count).toFixed(1) : "0.0";
+
+      const kpiItems = [
+        { label: "Total Impressions", val: s.impressions.toLocaleString(), sub: `Avg ${avgImpr} / note`, tone: "charcoal" },
+        { label: "Total Interactions", val: s.interactions.toLocaleString(), sub: `Avg ${avgInter} / note`, tone: "terracotta" },
+        { label: "Overall Eng. Rate", val: `${s.overallEngRate}%`, sub: `Per-note avg: ${s.avgPerNoteEngRate}%`, tone: "sage" },
+        { label: "Likes & Comments", val: `${s.likes} ♥ · ${s.comments} 💬`, sub: `Avg ${avgComments} comments/note`, tone: "charcoal" },
+        { label: "Restacks & Shares", val: `${s.restacks} ↻ · ${s.shares} ↗`, sub: `${s.profileVisits} profile visits`, tone: "charcoal" },
+        { label: "Clicks, Saves & Subs", val: `${s.linkClicks} 🔗 · ${s.saves} 🔖`, sub: `+${s.newFreeSubs} new free subs`, tone: "sage" }
+      ];
+
+      document.getElementById("overview-notes-kpis").innerHTML = kpiItems
+        .map(
+          (item) => `
+          <div class="bg-cream border border-hairline rounded-2xl p-3.5">
+            <p class="text-[11px] text-slateMuted font-medium">${item.label}</p>
+            <p class="font-tabular text-lg sm:text-xl font-bold ${
+              item.tone === "terracotta" ? "text-terracotta" : item.tone === "sage" ? "text-sage" : "text-charcoal"
+            } mt-1">${item.val}</p>
+            <p class="text-[11px] text-slateMuted mt-1">${item.sub}</p>
+          </div>
+        `
+        )
+        .join("");
+
+      const artS = computeArticlesSummary();
+      const ovArtCountEl = document.getElementById("ov-art-count");
+      if (ovArtCountEl) ovArtCountEl.textContent = artS.trackedCount;
+      const ovArtBadgeEl = document.getElementById("ov-art-badge");
+      if (ovArtBadgeEl) ovArtBadgeEl.textContent = `${artS.trackedCount} of ${artS.totalArticles} Issues with Stats`;
+
+      const avgArtViews = artS.trackedCount > 0 ? Math.round(artS.views / artS.trackedCount) : 0;
+      const avgArtRecipients = artS.trackedCount > 0 ? Math.round(artS.recipients / artS.trackedCount) : 0;
+      const avgArtComments = artS.trackedCount > 0 ? (artS.comments / artS.trackedCount).toFixed(1) : "0.0";
+
+      const artKpiItems = [
+        {
+          label: "Avg. Open Rate",
+          val: artS.hasOpenRates ? `${artS.avgOpenRate}%` : "—",
+          sub: artS.recipients > 0 && artS.hasOpenRates ? `Weighted: ${artS.weightedOpenRate}%` : "Email open rate",
+          tone: "terracotta"
+        },
+        {
+          label: "Total Article Views",
+          val: artS.views.toLocaleString(),
+          sub: `Avg ${avgArtViews.toLocaleString()} / issue`,
+          tone: "charcoal"
+        },
+        {
+          label: "Email Recipients",
+          val: artS.recipients.toLocaleString(),
+          sub: `Avg ${avgArtRecipients.toLocaleString()} / send`,
+          tone: "charcoal"
+        },
+        {
+          label: "Likes & Comments",
+          val: `${artS.likes} ♥ · ${artS.comments} 💬`,
+          sub: `Avg ${avgArtComments} comments/issue`,
+          tone: "charcoal"
+        },
+        {
+          label: "View Engagement",
+          val: `${artS.engRate}%`,
+          sub: `${artS.interactions.toLocaleString()} total reactions`,
+          tone: "sage"
+        },
+        {
+          label: "New Subscribers",
+          val: `+${artS.newSubscribers}`,
+          sub: artS.trackedCount > 0 ? `Avg ${(artS.newSubscribers / artS.trackedCount).toFixed(1)} / issue` : "From articles",
+          tone: "sage"
+        }
+      ];
+
+      const artKpiGrid = document.getElementById("overview-articles-kpis");
+      if (artKpiGrid) {
+        artKpiGrid.innerHTML = artKpiItems
+          .map(
+            (item) => `
+            <div class="bg-cream border border-hairline rounded-2xl p-3.5">
+              <p class="text-[11px] text-slateMuted font-medium">${item.label}</p>
+              <p class="font-tabular text-lg sm:text-xl font-bold ${
+                item.tone === "terracotta" ? "text-terracotta" : item.tone === "sage" ? "text-sage" : "text-charcoal"
+              } mt-1">${item.val}</p>
+              <p class="text-[11px] text-slateMuted mt-1">${item.sub}</p>
+            </div>
+          `
+          )
+          .join("");
+      }
+
+      document.getElementById("legend-subs-source").innerHTML = SUBSCRIBER_SOURCES.map(
+        (src) => `
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${src.color}"></span>
+            <span class="text-charcoal font-medium truncate">${src.label}</span>
+          </div>
+          <span class="font-tabular font-semibold text-slateMuted shrink-0">${src.count} (${src.pct}%)</span>
+        </div>
+      `
+      ).join("");
+
+      if (chartSubsInstance) chartSubsInstance.destroy();
+      chartSubsInstance = new Chart(document.getElementById("chart-subs-source"), {
+        type: "doughnut",
+        data: {
+          labels: SUBSCRIBER_SOURCES.map((d) => d.label),
+          datasets: [
+            {
+              data: SUBSCRIBER_SOURCES.map((d) => d.count),
+              backgroundColor: SUBSCRIBER_SOURCES.map((d) => d.color),
+              borderColor: "#FFFFFF",
+              borderWidth: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: "62%",
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => ` ${ctx.label}: ${ctx.raw} subs (${SUBSCRIBER_SOURCES[ctx.dataIndex].pct}%)`
+              }
+            }
+          }
+        }
+      });
+
+      if (chartTrafficInstance) chartTrafficInstance.destroy();
+      chartTrafficInstance = new Chart(document.getElementById("chart-traffic-sources"), {
+        type: "bar",
+        data: {
+          labels: TRAFFIC_SOURCES.map((t) => t.label),
+          datasets: [
+            {
+              label: "Unique Visitors",
+              data: TRAFFIC_SOURCES.map((t) => t.visitors),
+              backgroundColor: TRAFFIC_SOURCES.map((_, idx) => (idx === 0 ? "#2E6F5E" : idx === 1 ? "#C85A32" : "#D98A2B")),
+              borderRadius: 6
+            }
+          ]
+        },
+        options: {
+          indexAxis: "y",
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            x: { grid: { color: "#EFEAE2" }, ticks: { font: { family: "JetBrains Mono", size: 10 } } },
+            y: { grid: { display: false }, ticks: { font: { family: "Plus Jakarta Sans", size: 11 } } }
+          }
+        }
+      });
+
+      renderTrajectoryChart();
+    }
+
+    function toggleTrajectoryMetric(mode) {
+      trajectoryMode = mode;
+      document.getElementById("traj-btn-interactions").className =
+        mode === "interactions"
+          ? "px-3 py-1.5 rounded-xl text-xs font-semibold bg-charcoal text-cream transition"
+          : "px-3 py-1.5 rounded-xl text-xs font-semibold bg-sand text-slateMuted hover:text-charcoal transition";
+      document.getElementById("traj-btn-rate").className =
+        mode === "rate"
+          ? "px-3 py-1.5 rounded-xl text-xs font-semibold bg-charcoal text-cream transition"
+          : "px-3 py-1.5 rounded-xl text-xs font-semibold bg-sand text-slateMuted hover:text-charcoal transition";
+      renderTrajectoryChart();
+    }
+
+    function renderTrajectoryChart() {
+      const pub = [...getPublishedNotes()].sort((a, b) => a.date.localeCompare(b.date));
+      const labels = pub.map((n) => `${n.date.slice(5)} · ${n.hook.slice(0, 18)}${n.hook.length > 18 ? "…" : ""}`);
+      const impressions = pub.map((n) => n.metrics.impressions);
+      const secondaryData =
+        trajectoryMode === "interactions"
+          ? pub.map((n) => n.metrics.totalInteractions)
+          : pub.map((n) => Number(((n.metrics.totalInteractions / n.metrics.impressions) * 100).toFixed(1)));
+
+      if (chartTrajInstance) chartTrajInstance.destroy();
+      chartTrajInstance = new Chart(document.getElementById("chart-notes-trajectory"), {
+        type: "bar",
+        data: {
+          labels,
+          datasets: [
+            {
+              type: "line",
+              label: trajectoryMode === "interactions" ? "Total Interactions" : "Engagement Rate (%)",
+              data: secondaryData,
+              borderColor: "#2E6F5E",
+              backgroundColor: "#2E6F5E",
+              borderWidth: 2.5,
+              tension: 0.3,
+              pointRadius: 3.5,
+              yAxisID: "y1"
+            },
+            {
+              type: "bar",
+              label: "Impressions",
+              data: impressions,
+              backgroundColor: pub.map((n) => (n.id === "note-octnov-04" ? "#C85A32" : "rgba(200, 90, 50, 0.28)")),
+              borderRadius: 5,
+              yAxisID: "y"
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          interaction: { mode: "index", intersect: false },
+          plugins: {
+            legend: { position: "top", labels: { font: { family: "Plus Jakarta Sans", size: 11 } } },
+            tooltip: {
+              callbacks: {
+                title: (items) => {
+                  const idx = items[0].dataIndex;
+                  return `${pub[idx].date} — ${pub[idx].hook}`;
+                },
+                afterBody: (items) => {
+                  const n = pub[items[0].dataIndex];
+                  return `Likes: ${n.metrics.likes} | Comments: ${n.metrics.comments} | Clicks: ${n.metrics.linkClicks} | New Subs: +${n.metrics.newFreeSubs}`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { maxRotation: 45, minRotation: 30, font: { size: 10 } } },
+            y: {
+              type: "linear",
+              position: "left",
+              title: { display: true, text: "Impressions", font: { size: 11 } },
+              grid: { color: "#EFEAE2" }
+            },
+            y1: {
+              type: "linear",
+              position: "right",
+              title: { display: true, text: trajectoryMode === "interactions" ? "Interactions" : "Eng. Rate %", font: { size: 11 } },
+              grid: { drawOnChartArea: false }
+            }
+          }
+        }
+      });
+    }
+
+    function renderNotesAnalytics() {
+      const pub = getPublishedNotes();
+
+      const buckets = {};
+      pub.forEach((n) => {
+        const b = mapThemeBucket(n.category);
+        if (!buckets[b]) {
+          buckets[b] = { count: 0, impressions: 0, interactions: 0, comments: 0, clicks: 0, subs: 0 };
+        }
+        buckets[b].count += 1;
+        buckets[b].impressions += n.metrics.impressions;
+        buckets[b].interactions += n.metrics.totalInteractions;
+        buckets[b].comments += n.metrics.comments;
+        buckets[b].clicks += n.metrics.linkClicks;
+        buckets[b].subs += n.metrics.newFreeSubs;
+      });
+
+      const themeList = Object.entries(buckets)
+        .map(([name, d]) => ({
+          name,
+          count: d.count,
+          avgImpr: Math.round(d.impressions / d.count),
+          avgInter: (d.interactions / d.count).toFixed(1),
+          engRate: d.impressions > 0 ? ((d.interactions / d.impressions) * 100).toFixed(1) : "0.0",
+          subs: d.subs
+        }))
+        .sort((a, b) => b.avgImpr - a.avgImpr);
+
+      if (chartThemeInstance) chartThemeInstance.destroy();
+      chartThemeInstance = new Chart(document.getElementById("chart-theme-breakdown"), {
+        type: "bar",
+        data: {
+          labels: themeList.map((t) => t.name),
+          datasets: [
+            { label: "Avg Impressions", data: themeList.map((t) => t.avgImpr), backgroundColor: "#C85A32", borderRadius: 6 },
+            { label: "Avg Interactions", data: themeList.map((t) => Number(t.avgInter)), backgroundColor: "#2E6F5E", borderRadius: 6 }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: { legend: { position: "top", labels: { font: { size: 11 } } } },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { size: 10 } } },
+            y: { grid: { color: "#EFEAE2" } }
+          }
+        }
+      });
+
+      document.getElementById("theme-summary-tbody").innerHTML = themeList
+        .map(
+          (t) => `
+          <tr class="hover:bg-cream">
+            <td class="py-2 pr-2 font-sans font-semibold text-charcoal">${t.name}</td>
+            <td class="py-2 px-2 text-right">${t.count}</td>
+            <td class="py-2 px-2 text-right">${t.avgImpr}</td>
+            <td class="py-2 px-2 text-right font-semibold text-sage">${t.avgInter}</td>
+            <td class="py-2 px-2 text-right">${t.engRate}%</td>
+            <td class="py-2 pl-2 text-right font-bold text-terracotta">+${t.subs}</td>
+          </tr>
+        `
+        )
+        .join("");
+
+      const aud = { unconnected: 0, followers: 0, subscribers: 0 };
+      const surf = { permalinks: 0, feed: 0, other: 0, profilePage: 0, search: 0, notes: 0, notifications: 0 };
+
+      pub.forEach((n) => {
+        if (n.audience) {
+          aud.unconnected += n.audience.unconnected || 0;
+          aud.followers += n.audience.followers || 0;
+          aud.subscribers += n.audience.subscribers || 0;
+        }
+        if (n.surfaces) {
+          Object.keys(surf).forEach((k) => {
+            surf[k] += n.surfaces[k] || 0;
+          });
+        }
+      });
+
+      const audTotal = aud.unconnected + aud.followers + aud.subscribers;
+      const audRows = [
+        { label: "Unconnected Readers (New Discovery)", val: aud.unconnected, color: "bg-terracotta" },
+        { label: "Followers (Non-Sub)", val: aud.followers, color: "bg-amberWarm" },
+        { label: "Existing Subscribers", val: aud.subscribers, color: "bg-sage" }
+      ];
+
+      document.getElementById("audience-reach-bars").innerHTML = audRows
+        .map((r) => {
+          const pct = audTotal > 0 ? ((r.val / audTotal) * 100).toFixed(1) : 0;
+          return `
+            <div class="space-y-1">
+              <div class="flex justify-between font-medium">
+                <span class="text-charcoal">${r.label}</span>
+                <span class="font-tabular text-slateMuted">${r.val.toLocaleString()} (${pct}%)</span>
+              </div>
+              <div class="w-full h-2 bg-sand rounded-full overflow-hidden">
+                <div class="h-full ${r.color} rounded-full" style="width:${pct}%"></div>
+              </div>
+            </div>
+          `;
+        })
+        .join("");
+
+      const surfLabels = [
+        ["Feed", surf.feed],
+        ["Permalinks", surf.permalinks],
+        ["Other", surf.other],
+        ["Profile Page", surf.profilePage],
+        ["Notifications", surf.notifications],
+        ["Search", surf.search],
+        ["Notes Tab", surf.notes]
+      ].sort((a, b) => b[1] - a[1]);
+
+      document.getElementById("discovery-surfaces-grid").innerHTML = surfLabels
+        .map(
+          ([lbl, val]) => `
+          <div class="bg-cream border border-hairline rounded-xl p-2.5 flex items-center justify-between">
+            <span class="text-slateMuted">${lbl}</span>
+            <span class="font-tabular font-bold text-charcoal">${val.toLocaleString()}</span>
+          </div>
+        `
+        )
+        .join("");
+
+      const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      const dayStats = {};
+      pub.forEach((n) => {
+        if (!n.date) return;
+        const [y, m, d] = n.date.split("-").map(Number);
+        const dayName = dayNames[new Date(y, m - 1, d).getDay()];
+        if (!dayStats[dayName]) dayStats[dayName] = { count: 0, inter: 0 };
+        dayStats[dayName].count += 1;
+        dayStats[dayName].inter += n.metrics.totalInteractions;
+      });
+
+      const orderedDays = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"].filter((d) => dayStats[d]);
+      const maxAvgDay = Math.max(1, ...orderedDays.map((d) => dayStats[d].inter / dayStats[d].count));
+
+      document.getElementById("weekday-bars").innerHTML = orderedDays
+        .map((d) => {
+          const avg = (dayStats[d].inter / dayStats[d].count).toFixed(1);
+          const pct = Math.round((Number(avg) / maxAvgDay) * 100);
+          return `
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 font-semibold text-charcoal">${d}</span>
+              <div class="flex-1 h-2.5 bg-sand rounded-full overflow-hidden">
+                <div class="h-full bg-sage rounded-full" style="width:${pct}%"></div>
+              </div>
+              <span class="font-tabular text-slateMuted w-24 text-right">${avg} avg (${dayStats[d].count})</span>
+            </div>
+          `;
+        })
+        .join("");
+
+      const themeSelect = document.getElementById("notes-theme-filter");
+      if (themeSelect.options.length === 1) {
+        const uniqueBuckets = [...new Set(NOTES_DATA.map((n) => mapThemeBucket(n.category)))];
+        uniqueBuckets.forEach((b) => {
+          const opt = document.createElement("option");
+          opt.value = b;
+          opt.textContent = `Theme: ${b}`;
+          themeSelect.appendChild(opt);
+        });
+      }
+    }
+
+    function renderNotesTable() {
+      const query = document.getElementById("notes-search").value.trim().toLowerCase();
+      const statusFilter = document.getElementById("notes-status-filter").value;
+      const themeFilter = document.getElementById("notes-theme-filter").value;
+      const sortBy = document.getElementById("notes-sort").value;
+
+      let list = NOTES_DATA.filter((n) => {
+        const matchStatus = statusFilter === "ALL" || n.status === statusFilter;
+        const matchTheme = themeFilter === "ALL" || mapThemeBucket(n.category) === themeFilter;
+        const matchQuery =
+          !query ||
+          (n.hook || "").toLowerCase().includes(query) ||
+          (n.body || "").toLowerCase().includes(query) ||
+          (n.category || "").toLowerCase().includes(query);
+        return matchStatus && matchTheme && matchQuery;
+      });
+
+      list.sort((a, b) => {
+        if (sortBy === "date-desc") return `${b.date} ${b.time}`.localeCompare(`${a.date} ${a.time}`);
+        if (sortBy === "date-asc") return `${a.date} ${a.time}`.localeCompare(`${b.date} ${b.time}`);
+
+        const valA = a.status === "published" && a.metrics ? a.metrics : null;
+        const valB = b.status === "published" && b.metrics ? b.metrics : null;
+        if (!valA && !valB) return 0;
+        if (!valA) return 1;
+        if (!valB) return -1;
+
+        if (sortBy === "impressions") return valB.impressions - valA.impressions;
+        if (sortBy === "interactions") return valB.totalInteractions - valA.totalInteractions;
+        if (sortBy === "engRate") return (valB.impressions ? valB.totalInteractions / valB.impressions : 0) - (valA.impressions ? valA.totalInteractions / valA.impressions : 0);
+        if (sortBy === "comments") return valB.comments - valA.comments;
+        if (sortBy === "linkClicks") return valB.linkClicks - valA.linkClicks;
+        if (sortBy === "subs") return valB.newFreeSubs - valA.newFreeSubs;
+        return 0;
+      });
+
+      document.getElementById("notes-filter-count").textContent = `Showing ${list.length} of ${NOTES_DATA.length} notes`;
+
+      document.getElementById("notes-table-body").innerHTML = list
+        .map((n) => {
+          const isPending = n.status === "pending_stats" || !n.metrics;
+          const engRate = !isPending && n.metrics.impressions > 0 ? ((n.metrics.totalInteractions / n.metrics.impressions) * 100).toFixed(1) + "%" : "—";
+          const histCount = Array.isArray(n.statsHistory) && n.statsHistory.length > 0 ? `<span class="px-1.5 py-0.5 rounded bg-sand text-slateMuted text-[10px] font-tabular">${n.statsHistory.length} prev</span>` : "";
+          return `
+            <tr onclick="openNoteReader('${n.id}')" class="hover:bg-cream cursor-pointer transition group">
+              <td class="py-3 pr-3 font-tabular text-slateMuted whitespace-nowrap">
+                <div class="font-semibold text-charcoal">${n.date || "—"}</div>
+                <div class="text-[11px]">${n.time ? n.time + " CET" : ""}</div>
+              </td>
+              <td class="py-3 px-3 max-w-md">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="font-semibold text-charcoal group-hover:text-terracotta transition">${escapeHTML(n.hook)}</span>
+                  ${isPending ? `<span class="px-2 py-0.5 rounded-full bg-amberWarm-soft text-amberWarm text-[10px] font-bold">Pending Stats</span>` : ""}
+                  ${histCount}
+                </div>
+                <div class="text-[11px] text-slateMuted mt-0.5">${escapeHTML(n.category)}</div>
+              </td>
+              <td class="py-3 px-2 text-right font-tabular font-semibold">${isPending ? "—" : n.metrics.impressions}</td>
+              <td class="py-3 px-2 text-right font-tabular font-bold text-sage">${isPending ? "—" : n.metrics.totalInteractions}</td>
+              <td class="py-3 px-2 text-right font-tabular">${engRate}</td>
+              <td class="py-3 px-2 text-right font-tabular">${isPending ? "—" : n.metrics.likes}</td>
+              <td class="py-3 px-2 text-right font-tabular">${isPending ? "—" : n.metrics.comments}</td>
+              <td class="py-3 px-2 text-right font-tabular">${isPending ? "—" : n.metrics.restacks}</td>
+              <td class="py-3 px-2 text-right font-tabular">${isPending ? "—" : n.metrics.linkClicks}</td>
+              <td class="py-3 pl-2 text-right font-tabular font-bold ${!isPending && n.metrics.newFreeSubs > 0 ? "text-terracotta" : "text-slateMuted"}">
+                ${isPending ? "—" : n.metrics.newFreeSubs > 0 ? "+" + n.metrics.newFreeSubs : "0"}
+              </td>
+            </tr>
+          `;
+        })
+        .join("");
+    }
+
+    function setCalendarMonth(ym) {
+      currentCalendarMonth = ym;
+      document.querySelectorAll(".cal-month-btn").forEach((b) => {
+        b.className = "cal-month-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-sand text-slateMuted hover:text-charcoal transition";
+      });
+      document.getElementById(`cal-btn-${ym}`).className =
+        "cal-month-btn px-3.5 py-2 rounded-xl text-xs font-semibold bg-charcoal text-cream transition";
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const [year, month] = currentCalendarMonth.split("-").map(Number);
+      const firstDay = new Date(year, month - 1, 1);
+      const daysInMonth = new Date(year, month, 0).getDate();
+      const startOffset = (firstDay.getDay() + 6) % 7;
+
+      let cells = "";
+      for (let i = 0; i < startOffset; i++) {
+        cells += `<div class="min-h-[96px] bg-cream/50 border border-hairline/50 rounded-2xl p-2"></div>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const iso = `${year}-${String(month).padStart(2, "0")}-${String(day).padStart(2, "0")}`;
+        const dayArticles = ARTICLES_DATA.filter((a) => a.date === iso);
+        const dayNotes = NOTES_DATA.filter((n) => n.date === iso);
+
+        cells += `
+          <div class="min-h-[104px] bg-cream border border-hairline rounded-2xl p-2 flex flex-col gap-1">
+            <span class="font-tabular text-[11px] font-bold text-slateMuted">${day}</span>
+            ${dayArticles
+              .map(
+                (a) => `
+                <button onclick="openArticleReader(${a.num})" class="text-left px-2 py-1 rounded-lg bg-terracotta text-white text-[10px] font-semibold leading-tight hover:bg-terracotta-light transition truncate">
+                  Issue #${a.num}: ${escapeHTML(a.title)}
+                </button>
+              `
+              )
+              .join("")}
+            ${dayNotes
+              .map(
+                (n) => `
+                <button onclick="openNoteReader('${n.id}')" class="text-left px-2 py-1 rounded-lg ${
+                  n.status === "pending_stats" ? "bg-amberWarm-soft text-amberWarm border border-amberWarm/30" : "bg-sage-soft text-sage"
+                } text-[10px] font-semibold leading-tight hover:opacity-85 transition truncate">
+                  Note: ${escapeHTML(n.hook)}
+                </button>
+              `
+              )
+              .join("")}
+          </div>
+        `;
+      }
+
+      document.getElementById("calendar-grid").innerHTML = cells;
+    }
+
+    function renderIdeaBank() {
+      document.getElementById("idea-bank-grid").innerHTML = IDEA_BANK_DATA.map(
+        (idea, idx) => `
+        <article class="bg-cream border border-hairline rounded-3xl p-5 flex flex-col justify-between gap-4">
+          <div class="space-y-2.5">
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="px-2.5 py-1 rounded-lg bg-sage-soft text-sage text-[11px] font-semibold">${escapeHTML(idea.theme)}</span>
+              <span class="text-[11px] text-slateMuted font-medium">${escapeHTML(idea.format)}</span>
+            </div>
+            <h3 class="font-editorial text-base font-bold text-charcoal">${escapeHTML(idea.hook)}</h3>
+            <p class="text-xs sm:text-sm text-charcoal/90 leading-relaxed whitespace-pre-line bg-paper p-3.5 rounded-2xl border border-hairline">
+              ${escapeHTML(idea.body)}
+            </p>
+          </div>
+          <div class="flex items-center justify-end">
+            <button onclick="copyIdeaFromIndex(${idx})" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-charcoal hover:bg-terracotta text-cream text-xs font-semibold transition">
+              <span>Copy Note Draft</span>
+            </button>
+          </div>
+        </article>
+      `
+      ).join("");
+    }
+
+    function copyIdeaFromIndex(idx) {
+      const idea = IDEA_BANK_DATA[idx];
+      if (!idea) return;
+      copyTextToClipboard(idea.body, `Copied draft: "${idea.hook}"`);
+    }
+
+    function renderArticlesSection() {
+      const totalWords = ARTICLES_DATA.reduce((acc, a) => acc + (a.words || 0), 0);
+      const tabCountEl = document.getElementById("articles-tab-count");
+      if (tabCountEl) tabCountEl.textContent = ARTICLES_DATA.length;
+      const maxNum = Math.max(0, ...ARTICLES_DATA.map((a) => Number(a.num) || 0));
+      const descOpt = document.getElementById("sort-opt-num-desc");
+      const ascOpt = document.getElementById("sort-opt-num-asc");
+      if (descOpt && maxNum > 0) descOpt.textContent = `Order: Latest Issue (#${maxNum} → #1)`;
+      if (ascOpt && maxNum > 0) ascOpt.textContent = `Order: Chronological (#1 → #${maxNum})`;
+      document.getElementById("articles-total-words").textContent = `${ARTICLES_DATA.length} Articles · ${totalWords.toLocaleString()} Total Words`;
+      const tab4KpisEl = document.getElementById("tab4-articles-kpis");
+      const ovArtKpisEl = document.getElementById("overview-articles-kpis");
+      if (tab4KpisEl && ovArtKpisEl) {
+        tab4KpisEl.innerHTML = ovArtKpisEl.innerHTML;
+      }
+
+      const catSelect = document.getElementById("articles-category-filter");
+      if (catSelect.options.length === 1) {
+        [...new Set(ARTICLES_DATA.map((a) => a.category))].filter(Boolean).forEach((c) => {
+          const opt = document.createElement("option");
+          opt.value = c;
+          opt.textContent = `Category: ${c}`;
+          catSelect.appendChild(opt);
+        });
+      }
+
+      if (chartWordsInstance) chartWordsInstance.destroy();
+      chartWordsInstance = new Chart(document.getElementById("chart-articles-words"), {
+        type: "bar",
+        data: {
+          labels: ARTICLES_DATA.map((a) => `#${a.num} ${a.hobby || a.title.slice(0, 12)}`),
+          datasets: [
+            {
+              label: "Word Count",
+              data: ARTICLES_DATA.map((a) => a.words || 0),
+              backgroundColor: ARTICLES_DATA.map((a) => ((a.words || 0) > 2000 ? "#C85A32" : "#2E6F5E")),
+              borderRadius: 5
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: (ctx) => ` ${ctx.raw.toLocaleString()} words (${ARTICLES_DATA[ctx.dataIndex].date || ""})`
+              }
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { maxRotation: 45, minRotation: 30, font: { size: 9.5 } } },
+            y: { grid: { color: "#EFEAE2" }, ticks: { font: { family: "JetBrains Mono", size: 10 } } }
+          }
+        }
+      });
+
+      renderArticlesGrid();
+    }
+
+    function renderArticlesGrid() {
+      const query = document.getElementById("articles-search").value.trim().toLowerCase();
+      const cat = document.getElementById("articles-category-filter").value;
+      const sortBy = document.getElementById("articles-sort").value;
+
+      let filtered = ARTICLES_DATA.filter((a) => {
+        const matchCat = cat === "ALL" || a.category === cat;
+        const matchQuery =
+          !query ||
+          (a.title || "").toLowerCase().includes(query) ||
+          (a.hobby || "").toLowerCase().includes(query) ||
+          (a.body || "").toLowerCase().includes(query);
+        return matchCat && matchQuery;
+      });
+
+      filtered.sort((a, b) => {
+        if (sortBy === "num-desc") return (b.num || 0) - (a.num || 0);
+        if (sortBy === "num-asc") return (a.num || 0) - (b.num || 0);
+        if (sortBy === "open-desc") return (Number(b.latestStats?.openRate) || -1) - (Number(a.latestStats?.openRate) || -1);
+        if (sortBy === "views-desc") return (Number(b.latestStats?.views) || -1) - (Number(a.latestStats?.views) || -1);
+        if (sortBy === "subs-desc") return (Number(b.latestStats?.newSubscribers) || -1) - (Number(a.latestStats?.newSubscribers) || -1);
+        if (sortBy === "words-desc") return (b.words || 0) - (a.words || 0);
+        if (sortBy === "words-asc") return (a.words || 0) - (b.words || 0);
+        return 0;
+      });
+
+      document.getElementById("articles-grid").innerHTML = filtered
+        .map((a) => {
+          const histBadge = Array.isArray(a.statsHistory) && a.statsHistory.length > 0
+            ? `<span class="px-2 py-0.5 rounded-md bg-sand text-slateMuted font-tabular text-[10px]">${a.statsHistory.length} past snaps</span>`
+            : "";
+          const st = a.latestStats;
+          const statsStrip = st
+            ? `<div class="bg-cream border border-hairline rounded-xl px-3 py-2 flex flex-wrap items-center justify-between gap-2 font-tabular text-[11px]">
+                <span><strong>${Number(st.views || 0).toLocaleString()}</strong> views</span>
+                <span class="text-terracotta font-bold">${Number(st.openRate || 0)}% open</span>
+                <span>♥ ${st.likes || 0} · 💬 ${st.comments || 0}</span>
+                <span class="text-sage font-bold">+${st.newSubscribers || 0} subs</span>
+              </div>`
+            : "";
+          return `
+          <article class="bg-paper border border-hairline rounded-3xl p-5 shadow-2xs hover:shadow-md transition flex flex-col justify-between gap-4">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-tabular text-xs font-bold px-2.5 py-1 rounded-lg bg-terracotta-soft text-terracotta">Issue #${a.num}</span>
+                <span class="font-tabular text-[11px] text-slateMuted">${a.date || ""}</span>
+              </div>
+              <h3 class="font-editorial text-lg font-bold text-charcoal leading-snug">${escapeHTML(a.title)}</h3>
+              <div class="flex flex-wrap gap-1.5 text-[11px]">
+                <span class="px-2 py-0.5 rounded-md bg-sage-soft text-sage font-semibold">${escapeHTML(a.category)}</span>
+                <span class="px-2 py-0.5 rounded-md bg-sand text-charcoal font-medium">${escapeHTML(a.format)}</span>
+                <span class="px-2 py-0.5 rounded-md bg-cream border border-hairline font-tabular text-slateMuted">${escapeHTML(a.cost)}</span>
+                ${histBadge}
+              </div>
+              ${statsStrip}
+              <p class="text-xs text-slateMuted leading-relaxed line-clamp-4">${escapeHTML(a.body)}</p>
+            </div>
+            <div class="pt-3 border-t border-hairline flex items-center justify-between gap-2">
+              <span class="font-tabular text-[11px] text-slateMuted">${(a.words || 0).toLocaleString()} words</span>
+              <button onclick="openArticleReader(${a.num})" class="px-3.5 py-2 rounded-xl bg-charcoal hover:bg-terracotta text-cream text-xs font-semibold transition">
+                Read Full Article
+              </button>
+            </div>
+          </article>
+        `;
+        })
+        .join("");
+    }
+
+    function renderPlaybook() {
+      const pub = getPublishedNotes();
+      const total = pub.length;
+      const totalImpressions = pub.reduce((sum, n) => sum + (n.metrics?.impressions || 0), 0);
+      const totalInteractions = pub.reduce((sum, n) => sum + (n.metrics?.totalInteractions || 0), 0);
+      const totalSubs = pub.reduce((sum, n) => sum + (n.metrics?.newFreeSubs || 0), 0);
+      const avgRate = totalImpressions ? ((totalInteractions / totalImpressions) * 100).toFixed(1) + "%" : "—";
+      const strategies = total
+        ? [
+            {
+              tag: "Your current baseline",
+              title: "Start with the numbers you have",
+              body: `You have ${total} published Notes in the archive, with ${totalImpressions.toLocaleString()} recorded impressions, ${totalInteractions.toLocaleString()} interactions and ${totalSubs} attributed free subscribers. Average interaction rate: ${avgRate}.`
+            },
+            {
+              tag: "Look for patterns",
+              title: "Compare themes, not just individual hits",
+              body: "Use the Notes Analytics section to compare average reach, interactions and subscriber conversion by theme. A single breakout Note is interesting; a repeatable pattern is more useful."
+            },
+            {
+              tag: "Keep learning",
+              title: "Build a follow-up loop",
+              body: "When a Note performs unusually well, record what made it distinct, then test a related angle. Add updated statistics over time rather than judging every Note at the same age."
+            }
+          ]
+        : [
+            {
+              tag: "Getting started",
+              title: "Import your archive to unlock your playbook",
+              body: "Use Restore in the workspace toolbar or Import Files / Screenshot to load your Notes, articles, and stats."
+            }
+          ];
+      document.getElementById("playbook-cards").innerHTML = strategies
+        .map(
+          (st) =>
+            `<div class="bg-paper border border-hairline rounded-3xl p-6 shadow-2xs space-y-2.5"><span class="px-2.5 py-1 rounded-lg bg-terracotta-soft text-terracotta text-xs font-bold inline-block">${st.tag}</span><h3 class="font-editorial text-xl font-bold text-charcoal">${st.title}</h3><p class="text-sm text-charcoal/85 leading-relaxed">${st.body}</p></div>`
+        )
+        .join("");
+    }
+
+    function openNoteReader(id) {
+      const note = NOTES_DATA.find((n) => n.id === id);
+      if (!note) return;
+      currentReaderItem = { kind: "note", idOrNum: note.id };
+
+      const isPending = note.status === "pending_stats" || !note.metrics;
+      document.getElementById("modal-badges").innerHTML = `
+        <span class="px-2.5 py-0.5 rounded-lg bg-sage-soft text-sage text-xs font-semibold">${escapeHTML(note.category)}</span>
+        ${
+          isPending
+            ? `<span class="px-2.5 py-0.5 rounded-lg bg-amberWarm-soft text-amberWarm text-xs font-bold">Pending Stats</span>`
+            : `<span class="px-2.5 py-0.5 rounded-lg bg-sand text-charcoal text-xs font-semibold">Published Note</span>`
+        }
+      `;
+      document.getElementById("modal-title").textContent = note.hook;
+      document.getElementById("modal-subtitle").textContent = `Published ${note.date || "—"} ${note.time ? "at " + note.time + " CET" : ""} · Theme Bucket: ${mapThemeBucket(note.category)}`;
+
+      const metricsBar = document.getElementById("modal-metrics-bar");
+      const historyHtml =
+        Array.isArray(note.statsHistory) && note.statsHistory.length > 0
+          ? `<div class="mt-2 pt-2 border-t border-hairline/70 text-[11px] font-tabular text-slateMuted space-y-1">
+              <div class="font-semibold text-charcoal">Previous Stat Snapshots (${note.statsHistory.length}):</div>
+              ${note.statsHistory
+                .map(
+                  (h) =>
+                    `<div>${escapeHTML(h.date || "")} (${escapeHTML(h.source || "snapshot")}): ${h.metrics?.impressions ?? "—"} impr · ${h.metrics?.totalInteractions ?? "—"} inter · ♥ ${h.metrics?.likes ?? 0} · 💬 ${h.metrics?.comments ?? 0} · +${h.metrics?.newFreeSubs ?? 0} subs</div>`
+                )
+                .join("")}
+            </div>`
+          : "";
+
+      if (!isPending) {
+        const engRate = note.metrics.impressions > 0 ? ((note.metrics.totalInteractions / note.metrics.impressions) * 100).toFixed(1) : "0.0";
+        metricsBar.classList.remove("hidden");
+        metricsBar.innerHTML = `
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-1.5 font-tabular text-xs">
+            <span><strong>${note.metrics.impressions}</strong> Impr.</span>
+            <span class="text-sage"><strong>${note.metrics.totalInteractions}</strong> Inter. (${engRate}%)</span>
+            <span>♥ <strong>${note.metrics.likes}</strong></span>
+            <span>💬 <strong>${note.metrics.comments}</strong></span>
+            <span>↻ <strong>${note.metrics.restacks}</strong></span>
+            <span>↗ <strong>${note.metrics.shares}</strong></span>
+            <span>👤 <strong>${note.metrics.profileVisits}</strong> Visits</span>
+            <span>🔗 <strong>${note.metrics.linkClicks}</strong> Clicks</span>
+            <span>🔖 <strong>${note.metrics.saves}</strong> Saves</span>
+            <span class="text-terracotta font-bold">+${note.metrics.newFreeSubs} Free Subs</span>
+          </div>
+          <div class="text-[11px] text-slateMuted mt-1 font-tabular">
+            Audience Reach: ${note.audience?.unconnected ?? 0} Unconnected · ${note.audience?.followers ?? 0} Followers · ${note.audience?.subscribers ?? 0} Subscribers
+          </div>
+          ${historyHtml}
+        `;
+      } else {
+        metricsBar.classList.remove("hidden");
+        metricsBar.innerHTML = `<p class="text-xs text-amberWarm font-semibold">Stats pending — excluded from performance averages and totals until Substack metrics settle.</p>${historyHtml}`;
+      }
+
+      document.getElementById("modal-body").textContent = note.body;
+      currentModalCopyText = note.body;
+
+      const extLink = document.getElementById("modal-external-link");
+      if (note.url) {
+        extLink.href = note.url;
+        extLink.classList.remove("hidden");
+      } else {
+        extLink.classList.add("hidden");
+      }
+
+      const modal = document.getElementById("reader-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function openArticleReader(num) {
+      const article = ARTICLES_DATA.find((a) => Number(a.num) === Number(num));
+      if (!article) return;
+      currentReaderItem = { kind: "article", idOrNum: Number(article.num) };
+
+      document.getElementById("modal-badges").innerHTML = `
+        <span class="px-2.5 py-0.5 rounded-lg bg-terracotta text-white text-xs font-bold">Issue #${article.num}</span>
+        <span class="px-2.5 py-0.5 rounded-lg bg-sage-soft text-sage text-xs font-semibold">${escapeHTML(article.category)}</span>
+        <span class="px-2.5 py-0.5 rounded-lg bg-sand text-charcoal text-xs font-medium">${escapeHTML(article.format)}</span>
+      `;
+      document.getElementById("modal-title").textContent = article.title;
+      document.getElementById("modal-subtitle").textContent = `Published ${article.date || "—"} · Hobby: ${article.hobby || "—"} · Est. Cost: ${article.cost || "—"} · ${(article.words || 0).toLocaleString()} words`;
+
+      const metricsBar = document.getElementById("modal-metrics-bar");
+      const hasLatest = Boolean(article.latestStats);
+      const hasHist = Array.isArray(article.statsHistory) && article.statsHistory.length > 0;
+      if (hasLatest || hasHist) {
+        metricsBar.classList.remove("hidden");
+        metricsBar.innerHTML = `
+          ${
+            hasLatest
+              ? `<div class="font-tabular text-xs flex flex-wrap gap-4">
+                  <span><strong>Latest (${escapeHTML(article.latestStats.date || "")}):</strong></span>
+                  <span><strong>${article.latestStats.views ?? 0}</strong> Views</span>
+                  <span><strong>${article.latestStats.recipients ?? 0}</strong> Recipients</span>
+                  <span class="text-sage font-bold">${article.latestStats.openRate ?? 0}% Open Rate</span>
+                  <span>♥ <strong>${article.latestStats.likes ?? 0}</strong></span>
+                  <span>💬 <strong>${article.latestStats.comments ?? 0}</strong></span>
+                  <span class="text-terracotta font-bold">+${article.latestStats.newSubscribers ?? 0} Subs</span>
+                </div>`
+              : ""
+          }
+          ${
+            hasHist
+              ? `<div class="mt-2 pt-2 border-t border-hairline/70 text-[11px] font-tabular text-slateMuted space-y-1">
+                  <div class="font-semibold text-charcoal">Previous Stat Snapshots (${article.statsHistory.length}):</div>
+                  ${article.statsHistory
+                    .map(
+                      (h) =>
+                        `<div>${escapeHTML(h.date || "")} (${escapeHTML(h.source || "snapshot")}): ${h.views ?? "—"} views · ${h.recipients ?? 0} rec · ${h.openRate ?? 0}% open · ♥ ${h.likes ?? 0} · 💬 ${h.comments ?? 0} · +${h.newSubscribers ?? 0} subs</div>`
+                    )
+                    .join("")}
+                </div>`
+              : ""
+          }
+        `;
+      } else {
+        metricsBar.classList.add("hidden");
+      }
+
+      document.getElementById("modal-body").textContent = article.body;
+      currentModalCopyText = `${article.title}
+
+${article.body}`;
+
+      document.getElementById("modal-external-link").classList.add("hidden");
+
+      const modal = document.getElementById("reader-modal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeReaderModal(event) {
+      if (event.target.id === "reader-modal") forceCloseReaderModal();
+    }
+    function forceCloseReaderModal() {
+      const modal = document.getElementById("reader-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      currentReaderItem = null;
+    }
+
+    async function deleteCurrentReaderItem() {
+      if (!currentReaderItem) return;
+      if (!confirm("Delete this entry from your local workspace?")) return;
+      if (currentReaderItem.kind === "article") {
+        const idx = ARTICLES_DATA.findIndex((a) => Number(a.num) === Number(currentReaderItem.idOrNum));
+        if (idx !== -1) {
+          const removedNum = ARTICLES_DATA[idx].num;
+          ARTICLES_DATA.splice(idx, 1);
+          hhReminderItems = hhReminderItems.filter((r) => Number(r.articleNum) !== Number(removedNum));
+        }
+      } else if (currentReaderItem.kind === "note") {
+        const idx = NOTES_DATA.findIndex((n) => n.id === currentReaderItem.idOrNum);
+        if (idx !== -1) NOTES_DATA.splice(idx, 1);
+      }
+      hhSyncAllArticleReminders();
+      await hhPersistAll();
+      hhRefreshViews();
+      forceCloseReaderModal();
+      hhToast("Entry deleted");
+    }
+    function copyModalBody() {
+      if (currentModalCopyText) copyTextToClipboard(currentModalCopyText, "Full text copied to clipboard");
+    }
+
+    // LOCAL-FIRST DATA LAYER (IndexedDB) + SMART IMPORTER + HISTORY
+    const HH_DB_NAME = "hobby-hopper-studio";
+    const HH_DB_VERSION = 1;
+    let hhDB = null;
+    let hhReminderItems = [];
+    let hhStagedImport = { targetType: "auto", records: [], rawText: "" };
+
+    function hhOpenDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(HH_DB_NAME, HH_DB_VERSION);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains("records")) db.createObjectStore("records", { keyPath: "key" });
+          if (!db.objectStoreNames.contains("attachments")) db.createObjectStore("attachments", { keyPath: "id" });
+        };
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
+      });
+    }
+    function hhStore(store, mode = "readonly") {
+      return hhDB.transaction(store, mode).objectStore(store);
+    }
+    function hhGet(key) {
+      return new Promise((resolve, reject) => {
+        const r = hhStore("records").get(key);
+        r.onsuccess = () => resolve(r.result?.value);
+        r.onerror = () => reject(r.error);
+      });
+    }
+    function hhPut(key, value) {
+      return new Promise((resolve, reject) => {
+        const r = hhStore("records", "readwrite").put({ key, value });
+        r.onsuccess = () => resolve();
+        r.onerror = () => reject(r.error);
+      });
+    }
+    function hhSetArray(target, items) {
+      target.splice(0, target.length, ...(Array.isArray(items) ? items : []));
+    }
+    async function hhPersistAll() {
+      await Promise.all([
+        hhPut("notes", NOTES_DATA),
+        hhPut("articles", ARTICLES_DATA),
+        hhPut("ideas", IDEA_BANK_DATA),
+        hhPut("reminders", hhReminderItems),
+        hhPut("publicationSnapshot", PUBLICATION_SNAPSHOT),
+        hhPut("publicationHistory", PUBLICATION_HISTORY),
+        hhPut("subscriberSources", SUBSCRIBER_SOURCES),
+        hhPut("trafficSources", TRAFFIC_SOURCES)
+      ]);
+      const el = document.getElementById("hh-save-status");
+      if (el) el.textContent = "· saved on this device";
+    }
+    async function hhInitStorage() {
+      try {
+        hhDB = await hhOpenDB();
+        const [notes, articles, ideas, reminders, pubSnap, pubHist, subSrc, trafSrc] = await Promise.all(
+          ["notes", "articles", "ideas", "reminders", "publicationSnapshot", "publicationHistory", "subscriberSources", "trafficSources"].map(hhGet)
+        );
+        if (notes) hhSetArray(NOTES_DATA, notes);
+        else await hhPut("notes", NOTES_DATA);
+        if (articles) hhSetArray(ARTICLES_DATA, articles);
+        else await hhPut("articles", ARTICLES_DATA);
+        if (ideas) hhSetArray(IDEA_BANK_DATA, ideas);
+        else await hhPut("ideas", IDEA_BANK_DATA);
+        hhReminderItems = Array.isArray(reminders) ? reminders : [];
+        hhSyncAllArticleReminders();
+        await Promise.all([hhPut("reminders", hhReminderItems), hhPut("articles", ARTICLES_DATA)]);
+        if (pubSnap) PUBLICATION_SNAPSHOT = pubSnap;
+        if (Array.isArray(pubHist)) PUBLICATION_HISTORY = pubHist;
+        if (Array.isArray(subSrc) && subSrc.length) hhSetArray(SUBSCRIBER_SOURCES, subSrc);
+        if (Array.isArray(trafSrc) && trafSrc.length) hhSetArray(TRAFFIC_SOURCES, trafSrc);
+        document.getElementById("hh-save-status").textContent =
+          NOTES_DATA.length || ARTICLES_DATA.length ? "· saved on this device" : "· import or restore to begin";
+        hhUpdateReminderCount();
+      } catch (err) {
+        console.error("IndexedDB unavailable", err);
+        document.getElementById("hh-save-status").textContent = "· storage unavailable (try Chrome, not private mode)";
+      }
+    }
+
+    function hhPushStatSnapshot(item, sourceLabel = "update", checkedDate = "") {
+      if (!item) return;
+      if (!Array.isArray(item.statsHistory)) item.statsHistory = [];
+      const snapDate = checkedDate || new Date().toISOString().slice(0, 10);
+
+      if (item.metrics && item.metrics.impressions !== null && item.metrics.impressions !== undefined) {
+        item.statsHistory.push({
+          recordedAt: new Date().toISOString(),
+          date: snapDate,
+          source: sourceLabel,
+          metrics: { ...item.metrics },
+          audience: item.audience ? { ...item.audience } : null,
+          surfaces: item.surfaces ? { ...item.surfaces } : null
+        });
+      } else if (item.latestStats) {
+        item.statsHistory.push({
+          recordedAt: new Date().toISOString(),
+          date: item.latestStats.date || snapDate,
+          source: sourceLabel,
+          ...item.latestStats
+        });
+      }
+    }
+
+    function hhOpenModal(title, html) {
+      document.getElementById("hh-modal-title").textContent = title;
+      document.getElementById("hh-modal-content").innerHTML = html;
+      document.getElementById("hh-modal").classList.add("open");
+    }
+    function hhCloseModal() {
+      document.getElementById("hh-modal").classList.remove("open");
+    }
+    function hhField(label, id, placeholder = "", type = "text", value = "") {
+      const stepAttr = type === "number" ? ' step="any" inputmode="decimal"' : "";
+      return `<label class="block text-xs font-semibold text-slateMuted">${label}<input class="hh-field mt-1" id="${id}" type="${type}"${stepAttr} placeholder="${placeholder}" value="${escapeHTML(String(value ?? ""))}"></label>`;
+    }
+
+    function hhOpenSmartImporter() {
+      hhStagedImport = { targetType: "auto", records: [], rawText: "" };
+      const noteOpts = NOTES_DATA.map(
+        (n) => `<option value="${escapeHTML(n.id)}">${escapeHTML(n.date || "")} · ${escapeHTML(n.hook || "")}</option>`
+      ).join("");
+      const artOpts = ARTICLES_DATA.map(
+        (a) => `<option value="${escapeHTML(String(a.num))}">#${escapeHTML(String(a.num))} · ${escapeHTML(a.title || "")}</option>`
+      ).join("");
+
+      hhOpenModal(
+        "Import Files (.docx, .xlsx, .csv, .json) or Screenshot Stats",
+        `
+        <div class="space-y-4">
+          <div class="p-3.5 rounded-2xl bg-cream border border-hairline space-y-2">
+            <label class="block text-xs font-bold text-charcoal">
+              1. Choose a .docx, Excel (.xlsx/.xls/.csv), .json, or Analytics Screenshot
+              <input type="file" id="hh-smart-file" accept=".docx,.xlsx,.xls,.csv,.json,.txt,image/*"
+                class="hh-field mt-1.5" onchange="hhHandleSmartFile(this)" />
+            </label>
+            <p class="text-[11px] text-slateMuted">
+              100% free &amp; processed locally in your browser. Existing items get updated stats while keeping previous snapshots in <code>statsHistory</code>.
+            </p>
+          </div>
+
+          <div id="hh-smart-status" class="text-xs font-semibold text-sage hidden"></div>
+
+          <div id="hh-ocr-panel" class="hidden p-4 rounded-2xl bg-sand/70 border border-hairline space-y-3">
+            <div class="text-xs font-bold text-charcoal">Screenshot Stat Extractor (Keeps Previous Stats)</div>
+            <div class="hh-grid">
+              <label class="block text-xs font-semibold text-slateMuted">
+                Target Type
+                <select id="hh-ocr-target-kind" class="hh-field mt-1" onchange="hhToggleOcrTargetSelect()">
+                  <option value="note">Substack Note</option>
+                  <option value="article">Newsletter Article</option>
+                </select>
+              </label>
+              <label class="block text-xs font-semibold text-slateMuted" id="hh-ocr-note-wrap">
+                Select Note
+                <select id="hh-ocr-note-id" class="hh-field mt-1">${noteOpts}</select>
+              </label>
+              <label class="block text-xs font-semibold text-slateMuted hidden" id="hh-ocr-art-wrap">
+                Select Article
+                <select id="hh-ocr-art-num" class="hh-field mt-1">${artOpts}</select>
+              </label>
+            </div>
+
+            <div class="hh-grid">
+              ${hhField("Snapshot Date", "hh-ocr-date", "", "date", new Date().toISOString().slice(0, 10))}
+              ${hhField("Impressions / Views", "hh-ocr-impr", "0", "number")}
+              ${hhField("Total Interactions", "hh-ocr-inter", "0", "number")}
+              ${hhField("Likes", "hh-ocr-likes", "0", "number")}
+              ${hhField("Comments", "hh-ocr-comments", "0", "number")}
+              ${hhField("Restacks / Shares", "hh-ocr-restacks", "0", "number")}
+              ${hhField("Link Clicks / Recipients", "hh-ocr-clicks", "0", "number")}
+              ${hhField("New Subscribers", "hh-ocr-subs", "0", "number")}
+            </div>
+
+            <label class="block text-xs font-semibold text-slateMuted">
+              Detected OCR Text (editable)
+              <textarea id="hh-ocr-raw" rows="4" class="hh-field mt-1 text-xs"></textarea>
+            </label>
+
+            <button type="button" class="hh-action hh-primary w-full" onclick="hhApplyScreenshotStats()">
+              Save Screenshot Stats &amp; Keep Previous History
+            </button>
+          </div>
+
+          <div id="hh-file-preview" class="hidden p-4 rounded-2xl bg-cream border border-hairline space-y-3">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <span class="text-xs font-bold text-charcoal" id="hh-preview-summary">Ready to merge</span>
+              <select id="hh-force-kind" class="hh-field !w-auto !py-1.5 text-xs" onchange="hhOnForceKindChange()">
+                <option value="auto">Auto-detect (Dashboard, Articles, Notes &amp; Stats)</option>
+                <option value="publication_snapshot">Dashboard / Overview Snapshot</option>
+                <option value="article">Articles (Content + Stats)</option>
+                <option value="note">Notes (Content + Stats)</option>
+                <option value="article_stats">Update Article Stats Only</option>
+                <option value="note_stats">Update Note Stats Only</option>
+              </select>
+            </div>
+
+            <div id="hh-stats-target-panel" class="hidden p-3 rounded-xl bg-sand/70 border border-hairline space-y-2">
+              <p class="text-[11px] text-slateMuted">
+                If your file already includes an <code>id</code>, <code>num</code>, <code>title</code>, or <code>hook</code> per row, it will match automatically. Or pick a specific item below to apply the file's stats to it:
+              </p>
+              <div id="hh-stats-target-note-wrap" class="hidden">
+                <label class="block text-xs font-semibold text-slateMuted">
+                  Target Note (optional override)
+                  <select id="hh-file-target-note" class="hh-field mt-1">
+                    <option value="">Auto-match rows by ID / Hook / Date</option>
+                    ${noteOpts}
+                  </select>
+                </label>
+              </div>
+              <div id="hh-stats-target-art-wrap" class="hidden">
+                <label class="block text-xs font-semibold text-slateMuted">
+                  Target Article (optional override)
+                  <select id="hh-file-target-art" class="hh-field mt-1">
+                    <option value="">Auto-match rows by Issue # / Title</option>
+                    ${artOpts}
+                  </select>
+                </label>
+              </div>
+            </div>
+
+            <label class="flex items-center gap-2 text-xs text-charcoal font-medium cursor-pointer">
+              <input type="checkbox" id="hh-overwrite-existing" class="rounded border-hairline" />
+              <span>Overwrite matching items completely (replace old text/metadata instead of keeping old fields)</span>
+            </label>
+            <pre id="hh-preview-json" class="text-[11px] bg-paper p-3 rounded-xl border border-hairline max-h-48 overflow-auto font-tabular"></pre>
+            <button type="button" class="hh-action hh-primary w-full" onclick="hhCommitStagedImport()">
+              Apply Import to Archive
+            </button>
+          </div>
+        </div>
+        `
+      );
+    }
+
+    function hhToggleOcrTargetSelect() {
+      const kind = document.getElementById("hh-ocr-target-kind")?.value;
+      document.getElementById("hh-ocr-note-wrap")?.classList.toggle("hidden", kind !== "note");
+      document.getElementById("hh-ocr-art-wrap")?.classList.toggle("hidden", kind !== "article");
+    }
+
+    function hhOnForceKindChange() {
+      const fk = document.getElementById("hh-force-kind")?.value || "auto";
+      const panel = document.getElementById("hh-stats-target-panel");
+      const noteWrap = document.getElementById("hh-stats-target-note-wrap");
+      const artWrap = document.getElementById("hh-stats-target-art-wrap");
+      if (!panel) return;
+      if (fk === "note_stats") {
+        panel.classList.remove("hidden");
+        noteWrap?.classList.remove("hidden");
+        artWrap?.classList.add("hidden");
+      } else if (fk === "article_stats") {
+        panel.classList.remove("hidden");
+        artWrap?.classList.remove("hidden");
+        noteWrap?.classList.add("hidden");
+      } else {
+        panel.classList.add("hidden");
+      }
+    }
+
+    async function hhHandleSmartFile(input) {
+      const file = input.files?.[0];
+      if (!file) return;
+
+      const statusEl = document.getElementById("hh-smart-status");
+      statusEl.classList.remove("hidden");
+      statusEl.textContent = `Reading ${file.name}...`;
+
+      try {
+        if (file.type.startsWith("image/")) {
+          if (!window.Tesseract) throw new Error("Tesseract OCR is not loaded");
+          statusEl.textContent = "Running free on-device OCR on screenshot...";
+          const res = await Tesseract.recognize(file, "eng");
+          const text = (res?.data?.text || "").trim();
+          document.getElementById("hh-ocr-panel").classList.remove("hidden");
+          document.getElementById("hh-file-preview").classList.add("hidden");
+          document.getElementById("hh-ocr-raw").value = text;
+          hhAutoFillStatsFromOcrText(text);
+          statusEl.textContent = "Screenshot read. Verify numbers below and save.";
+          return;
+        }
+
+        const lower = file.name.toLowerCase();
+        let parsedRecords = [];
+
+        if (lower.endsWith(".json")) {
+          const raw = JSON.parse(await file.text());
+          if (Array.isArray(raw)) {
+            parsedRecords = raw;
+          } else if (raw && typeof raw === "object") {
+            const hasPublicationSnapshot = Boolean(
+              raw.overview || raw.analytics_90d || raw.subscriber_sources || raw.traffic_sources || raw.kind === "publication_snapshot"
+            );
+            if (hasPublicationSnapshot) {
+              parsedRecords.push({
+                ...raw,
+                _kind: "publication_snapshot",
+                title: raw.publication || "The Hobby Hopper",
+                date: raw.snapshot_date || new Date().toISOString().slice(0, 10)
+              });
+            }
+            if (Array.isArray(raw.articles)) {
+              raw.articles.forEach((r) => parsedRecords.push({ ...r, _kind: "article" }));
+            }
+            if (Array.isArray(raw.posts)) {
+              raw.posts.forEach((r) =>
+                parsedRecords.push({
+                  ...r,
+                  _kind: "article",
+                  date: r.date || (r.published_at ? String(r.published_at).slice(0, 10) : raw.snapshot_date || ""),
+                  open_rate: r.open_rate ?? r.openRate ?? r.open_rate_pct,
+                  subscribers: r.subscribers ?? r.new_free_subscribers ?? r.newSubscribers
+                })
+              );
+            }
+            if (Array.isArray(raw.notes)) {
+              raw.notes.forEach((r) => parsedRecords.push({ ...r, _kind: "note" }));
+            }
+            if (Array.isArray(raw.article_stats)) {
+              raw.article_stats.forEach((r) => parsedRecords.push({ ...r, _kind: "article_stats" }));
+            }
+            if (Array.isArray(raw.note_stats)) {
+              raw.note_stats.forEach((r) => parsedRecords.push({ ...r, _kind: "note_stats" }));
+            }
+            if (!parsedRecords.length && (raw.title || raw.hook || raw.body || raw.impressions !== undefined || raw.views !== undefined || raw.metrics)) {
+              parsedRecords = [raw];
+            }
+          }
+        } else if (lower.endsWith(".xlsx") || lower.endsWith(".xls") || lower.endsWith(".csv")) {
+          if (!window.XLSX) throw new Error("SheetJS (XLSX) library not loaded");
+          const buf = await file.arrayBuffer();
+          const wb = XLSX.read(buf, { type: "array" });
+          const firstSheet = wb.Sheets[wb.SheetNames[0]];
+          parsedRecords = XLSX.utils.sheet_to_json(firstSheet, { defval: "" });
+        } else if (lower.endsWith(".docx")) {
+          if (!window.mammoth) throw new Error("Mammoth (.docx) library not loaded");
+          const buf = await file.arrayBuffer();
+          const result = await mammoth.extractRawText({ arrayBuffer: buf });
+          parsedRecords = hhParseDocxTextToRecords(result.value || "");
+        } else {
+          const txt = await file.text();
+          parsedRecords = hhParseDocxTextToRecords(txt);
+        }
+
+        hhStagedImport.records = parsedRecords;
+        document.getElementById("hh-ocr-panel").classList.add("hidden");
+        document.getElementById("hh-file-preview").classList.remove("hidden");
+        const detectedKinds = [...new Set(parsedRecords.map((r) => hhDetectRowKind(r, "auto")))];
+        const kindLabels = {
+          publication_snapshot: "Dashboard Overview Snapshot",
+          article: "Article(s)",
+          note: "Note(s)",
+          article_stats: "Article Stats Update",
+          note_stats: "Note Stats Update"
+        };
+        const labelStr = detectedKinds.map((k) => kindLabels[k] || k).join(", ") || "Records";
+        const sel = document.getElementById("hh-force-kind");
+        if (sel && detectedKinds.length === 1) {
+          sel.value = detectedKinds[0];
+        }
+        hhOnForceKindChange();
+        document.getElementById("hh-preview-summary").textContent = `Detected: ${labelStr} (${parsedRecords.length} item)`;
+        document.getElementById("hh-preview-json").textContent = JSON.stringify(parsedRecords.slice(0, 8), null, 2);
+        statusEl.textContent = `Detected ${labelStr}. Click "Merge into Archive" to update your archive.`;
+      } catch (err) {
+        console.error(err);
+        statusEl.textContent = `Could not parse file: ${err.message}`;
+        hhToast(`Import error: ${err.message}`);
+      }
+    }
+
+    function hhAutoFillStatsFromOcrText(text) {
+      const pickNum = (patterns) => {
+        for (const re of patterns) {
+          const m = text.match(re);
+          if (m && m[1]) {
+            const clean = Number(String(m[1]).replace(/,/g, ""));
+            if (!Number.isNaN(clean)) return clean;
+          }
+        }
+        return 0;
+      };
+
+      document.getElementById("hh-ocr-impr").value = pickNum([
+        /(?:impressions?|views?)\s*[:\-]?\s*([\d,]+)/i,
+        /([\d,]+)\s*(?:impressions?|views?)/i
+      ]);
+      document.getElementById("hh-ocr-inter").value = pickNum([
+        /(?:interactions?|engagements?)\s*[:\-]?\s*([\d,]+)/i,
+        /([\d,]+)\s*(?:interactions?|engagements?)/i
+      ]);
+      document.getElementById("hh-ocr-likes").value = pickNum([/(?:likes?|hearts?)\s*[:\-]?\s*([\d,]+)/i, /♥\s*([\d,]+)/]);
+      document.getElementById("hh-ocr-comments").value = pickNum([/(?:comments?|replies?)\s*[:\-]?\s*([\d,]+)/i, /💬\s*([\d,]+)/]);
+      document.getElementById("hh-ocr-restacks").value = pickNum([/(?:restacks?|shares?)\s*[:\-]?\s*([\d,]+)/i, /↻\s*([\d,]+)/]);
+      document.getElementById("hh-ocr-clicks").value = pickNum([/(?:clicks?|link clicks?|recipients?)\s*[:\-]?\s*([\d,]+)/i]);
+      document.getElementById("hh-ocr-subs").value = pickNum([/(?:new\s*)?(?:free\s*)?subs(?:cribers?)?\s*[:\-+]?\s*([\d,]+)/i]);
+    }
+
+    async function hhApplyScreenshotStats() {
+      const kind = document.getElementById("hh-ocr-target-kind").value;
+      const snapDate = document.getElementById("hh-ocr-date").value || new Date().toISOString().slice(0, 10);
+      const val = (id) => Number(document.getElementById(id).value) || 0;
+
+      const impr = val("hh-ocr-impr");
+      const inter = val("hh-ocr-inter");
+      const likes = val("hh-ocr-likes");
+      const comments = val("hh-ocr-comments");
+      const restacks = val("hh-ocr-restacks");
+      const clicks = val("hh-ocr-clicks");
+      const subs = val("hh-ocr-subs");
+
+      if (kind === "note") {
+        const noteId = document.getElementById("hh-ocr-note-id").value;
+        const note = NOTES_DATA.find((n) => n.id === noteId);
+        if (!note) return;
+
+        if (note.metrics) hhPushStatSnapshot(note, "screenshot-ocr", snapDate);
+
+        const prev = note.metrics || {};
+        const computedInteractions = inter || likes + comments + restacks;
+        note.metrics = {
+          impressions: impr || prev.impressions || 0,
+          totalInteractions: computedInteractions || prev.totalInteractions || 0,
+          likes: likes || prev.likes || 0,
+          comments: comments || prev.comments || 0,
+          restacks: restacks || prev.restacks || 0,
+          shares: prev.shares || 0,
+          profileVisits: prev.profileVisits || 0,
+          linkClicks: clicks || prev.linkClicks || 0,
+          saves: prev.saves || 0,
+          newFreeSubs: subs || prev.newFreeSubs || 0,
+          newPaidSubs: prev.newPaidSubs || 0
+        };
+        note.status = "published";
+        if (!note.audience) note.audience = { unconnected: 0, followers: 0, subscribers: 0 };
+        if (!note.surfaces) {
+          note.surfaces = { permalinks: 0, feed: 0, other: 0, profilePage: 0, search: 0, notes: 0, notifications: 0 };
+        }
+      } else {
+        const artNum = Number(document.getElementById("hh-ocr-art-num").value);
+        const art = ARTICLES_DATA.find((a) => Number(a.num) === artNum);
+        if (!art) return;
+
+        if (art.latestStats) hhPushStatSnapshot(art, "screenshot-ocr", snapDate);
+
+        const prev = art.latestStats || {};
+        art.latestStats = {
+          date: snapDate,
+          views: impr || prev.views || 0,
+          recipients: clicks || prev.recipients || 0,
+          openRate: prev.openRate || 0,
+          likes: likes || prev.likes || 0,
+          comments: comments || prev.comments || 0,
+          newSubscribers: subs || prev.newSubscribers || 0
+        };
+      }
+
+      await hhPersistAll();
+      hhRefreshViews();
+      hhCloseModal();
+      hhToast("Screenshot stats saved; previous stats kept in history");
+    }
+
+    function hhParseDocxTextToRecords(rawText) {
+      const blocks = rawText
+        .split(/\r?\n\s*(?:---+|\*\*\*+|===+)\s*\r?\n/g)
+        .map((b) => b.trim())
+        .filter(Boolean);
+
+      return blocks.map((block) => {
+        const lines = block.split(/\r?\n/).map((l) => l.trim());
+        const meta = {};
+        const bodyLines = [];
+        let parsingHeader = true;
+
+        for (const line of lines) {
+          const kv =
+            parsingHeader &&
+            line.match(
+              /^(type|kind|num|issue|date|time|title|hook|category|theme|hobby|format|cost|url|impressions|views|interactions|likes|comments|restacks|clicks|subscribers|subs|open_rate)\s*:\s*(.+)$/i
+            );
+          if (kv) {
+            meta[kv[1].toLowerCase()] = kv[2].trim();
+          } else {
+            parsingHeader = false;
+            bodyLines.push(line);
+          }
+        }
+
+        return {
+          ...meta,
+          body: bodyLines.join("\n").trim()
+        };
+      });
+    }
+
+    function hhDetectRowKind(row, forcedKind) {
+      if (forcedKind && forcedKind !== "auto") return forcedKind;
+      if (row._kind === "publication_snapshot" || row.kind === "publication_snapshot" || row.overview || row.analytics_90d) {
+        return "publication_snapshot";
+      }
+      if (row._kind) return row._kind;
+
+      const rawType = String(row.type || row.kind || "").toLowerCase();
+      if (rawType === "article_stats" || (rawType.includes("art") && rawType.includes("stat"))) return "article_stats";
+      if (rawType === "note_stats" || (rawType.includes("note") && rawType.includes("stat"))) return "note_stats";
+
+      const hasBody = Boolean(String(row.body || row.text || row.content || row.note || "").trim());
+      const hasNoteMetrics = Boolean(
+        row.metrics ||
+        row.impressions !== undefined ||
+        row.interactions !== undefined ||
+        row.totalInteractions !== undefined ||
+        row.restacks !== undefined ||
+        row.profileVisits !== undefined ||
+        row.profile_visits !== undefined ||
+        row.linkClicks !== undefined ||
+        row.clicks !== undefined
+      );
+      const hasArticleMetrics = Boolean(
+        row.latestStats ||
+        row.open_rate !== undefined ||
+        row.openRate !== undefined ||
+        row.open_rate_pct !== undefined ||
+        row.recipients !== undefined ||
+        row.views !== undefined
+      );
+
+      if (!hasBody && (hasNoteMetrics || hasArticleMetrics)) {
+        if ((row.num !== undefined && row.num !== "") || row.issue !== undefined || row.open_rate !== undefined || row.openRate !== undefined || row.recipients !== undefined) {
+          return "article_stats";
+        }
+        if (row.id || row.hook || hasNoteMetrics) {
+          return "note_stats";
+        }
+        if (hasArticleMetrics) return "article_stats";
+      }
+
+      if (rawType.includes("art")) return "article";
+      if (rawType.includes("note")) return "note";
+      if ((row.num !== undefined && row.num !== "") || row.title || row.hobby) return "article";
+      return "note";
+    }
+
+    function hhApplyPublicationSnapshot(row) {
+      const snapDate = String(row.snapshot_date || row.date || new Date().toISOString().slice(0, 10)).trim();
+      const cleanSnap = {
+        app: row.app || "The Hobby Hopper Studio",
+        publication: row.publication || row.title || "The Hobby Hopper",
+        snapshot_date: snapDate,
+        overview: row.overview || {},
+        analytics_90d: row.analytics_90d || {},
+        posts: Array.isArray(row.posts) ? row.posts : []
+      };
+
+      if (PUBLICATION_SNAPSHOT) {
+        PUBLICATION_HISTORY.push({
+          recordedAt: new Date().toISOString(),
+          snapshot: PUBLICATION_SNAPSHOT
+        });
+      }
+      PUBLICATION_SNAPSHOT = cleanSnap;
+
+      const palette = ["#2E6F5E", "#C85A32", "#D98A2B", "#4A6FA5", "#7B5EA7", "#5C8D68", "#B56576"];
+      const bySrc = row.analytics_90d?.new_subscribers_by_source;
+      if (Array.isArray(row.subscriber_sources) && row.subscriber_sources.length) {
+        const total = row.subscriber_sources.reduce((a, b) => a + (Number(b.count) || 0), 0) || 1;
+        hhSetArray(
+          SUBSCRIBER_SOURCES,
+          row.subscriber_sources.map((s, idx) => ({
+            label: s.label || s.source || "Source",
+            count: Number(s.count) || 0,
+            pct: s.pct ?? Number((((Number(s.count) || 0) / total) * 100).toFixed(1)),
+            color: s.color || palette[idx % palette.length]
+          }))
+        );
+      } else if (bySrc && typeof bySrc === "object") {
+        const entries = Object.entries(bySrc)
+          .filter(([k, v]) => k !== "substack_network_total" && Number(v) > 0)
+          .sort((a, b) => Number(b[1]) - Number(a[1]));
+        const total = entries.reduce((acc, [, v]) => acc + (Number(v) || 0), 0) || 1;
+        const labelMap = {
+          substack_notes: "Substack Notes",
+          direct_to_app: "Direct to App",
+          substack_other: "Substack Other",
+          substack_chat: "Substack Chat",
+          substack_profile_discovery: "Profile Discovery",
+          substack_explore: "Substack Explore",
+          substack_notifications: "Notifications",
+          direct: "Direct Web",
+          google: "Google Search"
+        };
+        hhSetArray(
+          SUBSCRIBER_SOURCES,
+          entries.map(([key, val], idx) => {
+            const cnt = Number(val) || 0;
+            return {
+              label: labelMap[key] || key.replace(/_/g, " "),
+              count: cnt,
+              pct: Number(((cnt / total) * 100).toFixed(1)),
+              color: palette[idx % palette.length]
+            };
+          })
+        );
+      }
+
+      const tSrc = row.analytics_90d?.traffic_by_source || row.traffic_sources;
+      if (Array.isArray(tSrc) && tSrc.length) {
+        hhSetArray(
+          TRAFFIC_SOURCES,
+          tSrc
+            .map((t) => ({
+              label: t.label || t.source || "Traffic",
+              visitors: Number(t.visitors ?? t.users ?? 0) || 0,
+              views: Number(t.views ?? 0) || 0,
+              freeSubs: Number(t.free_subs ?? t.freeSubs ?? 0) || 0
+            }))
+            .filter((t) => t.visitors > 0 || t.views > 0)
+            .sort((a, b) => b.visitors - a.visitors)
+            .slice(0, 8)
+        );
+      }
+    }
+
+    function hhNum(v, fallback = null) {
+      if (v === undefined || v === null || v === "") return fallback;
+      const n = Number(String(v).replace(/[%+,]/g, "").trim());
+      return Number.isNaN(n) ? fallback : n;
+    }
+
+    async function hhCommitStagedImport() {
+      const forcedKind = document.getElementById("hh-force-kind")?.value || "auto";
+      const targetNoteOverride = document.getElementById("hh-file-target-note")?.value || "";
+      const targetArtOverride = document.getElementById("hh-file-target-art")?.value || "";
+      const rows = hhStagedImport.records || [];
+      if (!rows.length) return;
+
+      let addedCount = 0;
+      let updatedCount = 0;
+      let skippedCount = 0;
+
+      for (const row of rows) {
+        const kind = hhDetectRowKind(row, forcedKind);
+
+        if (kind === "publication_snapshot") {
+          hhApplyPublicationSnapshot(row);
+          updatedCount++;
+          continue;
+        }
+
+        if (kind === "article_stats") {
+          const num = hhNum(row.num ?? row.issue, null);
+          const title = String(row.title || row.name || "").trim();
+          const url = String(row.url || "").trim();
+          const date = String(row.date || row.checked_date || new Date().toISOString().slice(0, 10)).trim();
+          const srcStats = row.latestStats || row;
+
+          const existing =
+            (targetArtOverride ? ARTICLES_DATA.find((a) => String(a.num) === String(targetArtOverride)) : null) ||
+            ARTICLES_DATA.find(
+              (a) =>
+                (num !== null && Number(a.num) === num) ||
+                (url && a.url && a.url === url) ||
+                (title && a.title.toLowerCase() === title.toLowerCase())
+            );
+
+          if (!existing) {
+            skippedCount++;
+            continue;
+          }
+
+          if (existing.latestStats) hhPushStatSnapshot(existing, "file-stats-import", date);
+          const prev = existing.latestStats || {};
+          existing.latestStats = {
+            date,
+            views: hhNum(srcStats.views ?? srcStats.impressions, prev.views ?? 0),
+            recipients: hhNum(srcStats.recipients, prev.recipients ?? 0),
+            openRate: hhNum(srcStats.open_rate ?? srcStats.openRate ?? srcStats.open_rate_pct, prev.openRate ?? 0),
+            likes: hhNum(srcStats.likes, prev.likes ?? 0),
+            comments: hhNum(srcStats.comments, prev.comments ?? 0),
+            newSubscribers: hhNum(srcStats.newSubscribers ?? srcStats.new_free_subscribers ?? srcStats.subscribers ?? srcStats.subs, prev.newSubscribers ?? 0)
+          };
+          hhReminderItems = hhReminderItems.map((r) =>
+            Number(r.articleNum) === Number(existing.num) && !r.done && r.due <= date ? { ...r, done: true, completedOn: date } : r
+          );
+          updatedCount++;
+          continue;
+        }
+
+        if (kind === "note_stats") {
+          const id = String(row.id || "").trim();
+          const hook = String(row.hook || row.title || "").trim();
+          const url = String(row.url || "").trim();
+          const date = String(row.date || row.checked_date || new Date().toISOString().slice(0, 10)).trim();
+          const srcM = row.metrics || row;
+
+          const existing =
+            (targetNoteOverride ? NOTES_DATA.find((n) => n.id === targetNoteOverride) : null) ||
+            NOTES_DATA.find(
+              (n) =>
+                (id && n.id === id) ||
+                (url && n.url && n.url === url) ||
+                (hook && n.hook.toLowerCase() === hook.toLowerCase() && (!row.date || n.date === row.date)) ||
+                (hook && n.hook.toLowerCase() === hook.toLowerCase())
+            );
+
+          if (!existing) {
+            skippedCount++;
+            continue;
+          }
+
+          if (existing.metrics) hhPushStatSnapshot(existing, "file-stats-import", date);
+          const prev = existing.metrics || {};
+          const likes = hhNum(srcM.likes, prev.likes ?? 0);
+          const comments = hhNum(srcM.comments, prev.comments ?? 0);
+          const restacks = hhNum(srcM.restacks, prev.restacks ?? 0);
+          const impressions = hhNum(srcM.impressions ?? srcM.views, prev.impressions ?? 0);
+          const totalInteractions = hhNum(srcM.interactions ?? srcM.totalInteractions, likes + comments + restacks);
+
+          existing.metrics = {
+            impressions,
+            totalInteractions,
+            likes,
+            comments,
+            restacks,
+            shares: hhNum(srcM.shares, prev.shares ?? 0),
+            profileVisits: hhNum(srcM.profileVisits ?? srcM.profile_visits, prev.profileVisits ?? 0),
+            linkClicks: hhNum(srcM.linkClicks ?? srcM.clicks, prev.linkClicks ?? 0),
+            saves: hhNum(srcM.saves, prev.saves ?? 0),
+            newFreeSubs: hhNum(srcM.newFreeSubs ?? srcM.subs ?? srcM.subscribers, prev.newFreeSubs ?? 0),
+            newPaidSubs: hhNum(srcM.newPaidSubs, prev.newPaidSubs ?? 0)
+          };
+          existing.status = "published";
+          if (row.audience) existing.audience = { ...(existing.audience || { unconnected: 0, followers: 0, subscribers: 0 }), ...row.audience };
+          else if (!existing.audience) existing.audience = { unconnected: 0, followers: 0, subscribers: 0 };
+          if (row.surfaces) existing.surfaces = { ...(existing.surfaces || { permalinks: 0, feed: 0, other: 0, profilePage: 0, search: 0, notes: 0, notifications: 0 }), ...row.surfaces };
+          else if (!existing.surfaces) existing.surfaces = { permalinks: 0, feed: 0, other: 0, profilePage: 0, search: 0, notes: 0, notifications: 0 };
+          updatedCount++;
+          continue;
+        }
+
+        if (kind === "article") {
+          const num = hhNum(row.num || row.issue, null);
+          const title = String(row.title || row.name || "").trim();
+          const body = String(row.body || row.text || row.content || "").trim();
+          const date = String(row.date || new Date().toISOString().slice(0, 10)).trim();
+
+          const hasStats =
+            row.views !== undefined ||
+            row.impressions !== undefined ||
+            row.likes !== undefined ||
+            row.comments !== undefined ||
+            row.subscribers !== undefined ||
+            row.subs !== undefined ||
+            row.open_rate !== undefined;
+
+          const incomingSnap = hasStats
+            ? {
+                date,
+                views: hhNum(row.views ?? row.impressions, 0),
+                recipients: hhNum(row.recipients, 0),
+                openRate: hhNum(row.open_rate ?? row.openRate, 0),
+                likes: hhNum(row.likes, 0),
+                comments: hhNum(row.comments, 0),
+                newSubscribers: hhNum(row.newSubscribers ?? row.subscribers ?? row.subs, 0)
+              }
+            : null;
+
+          const existing = ARTICLES_DATA.find(
+            (a) => (num !== null && Number(a.num) === num) || (title && a.title.toLowerCase() === title.toLowerCase())
+          );
+
+          if (existing) {
+            const overwriteFull = Boolean(document.getElementById("hh-overwrite-existing")?.checked);
+            if (incomingSnap) {
+              if (existing.latestStats) hhPushStatSnapshot(existing, "file-import", incomingSnap.date);
+              existing.latestStats = incomingSnap;
+            }
+            if (overwriteFull) {
+              existing.date = date;
+              existing.title = title || existing.title;
+              existing.hobby = String(row.hobby ?? "").trim();
+              existing.category = String(row.category ?? "Uncategorised").trim();
+              existing.format = String(row.format ?? "").trim();
+              existing.cost = String(row.cost ?? "").trim();
+              existing.url = String(row.url ?? "").trim();
+              existing.body = body;
+              existing.words = body ? body.trim().split(/\s+/).length : 0;
+            } else {
+              if (title) existing.title = title;
+              if (row.hobby) existing.hobby = String(row.hobby).trim();
+              if (row.category) existing.category = String(row.category).trim();
+              if (row.format) existing.format = String(row.format).trim();
+              if (row.cost) existing.cost = String(row.cost).trim();
+              if (row.url) existing.url = String(row.url).trim();
+              if (body) {
+                existing.body = body;
+                existing.words = body.trim().split(/\s+/).length;
+              }
+            }
+            updatedCount++;
+          } else {
+            const nextNum = num !== null ? num : Math.max(0, ...ARTICLES_DATA.map((a) => Number(a.num) || 0)) + 1;
+            const importedArt = {
+              num: nextNum,
+              date,
+              title: title || `Issue #${nextNum}`,
+              hobby: String(row.hobby || "").trim(),
+              category: String(row.category || "Uncategorised").trim(),
+              format: String(row.format || "").trim(),
+              cost: String(row.cost || "").trim(),
+              url: String(row.url || "").trim(),
+              body,
+              words: body ? body.trim().split(/\s+/).length : 0,
+              latestStats: incomingSnap,
+              statsHistory: []
+            };
+            ARTICLES_DATA.unshift(importedArt);
+            hhScheduleArticleReminders(importedArt);
+            addedCount++;
+          }
+        } else {
+          const id = String(row.id || "").trim();
+          const hook = String(row.hook || row.title || "").trim();
+          const body = String(row.body || row.text || row.note || "").trim();
+          const date = String(row.date || new Date().toISOString().slice(0, 10)).trim();
+          const time = String(row.time || "").trim();
+          const url = String(row.url || "").trim();
+
+          const hasNoteStats =
+            row.impressions !== undefined ||
+            row.views !== undefined ||
+            row.interactions !== undefined ||
+            row.likes !== undefined ||
+            row.comments !== undefined ||
+            row.restacks !== undefined ||
+            row.clicks !== undefined ||
+            row.subs !== undefined ||
+            row.subscribers !== undefined;
+
+          const existing = NOTES_DATA.find(
+            (n) =>
+              (id && n.id === id) ||
+              (url && n.url && n.url === url) ||
+              (hook && n.hook.toLowerCase() === hook.toLowerCase() && (!row.date || n.date === date))
+          );
+
+          const buildMetrics = (prev = {}) => {
+            const likes = hhNum(row.likes, prev.likes ?? 0);
+            const comments = hhNum(row.comments, prev.comments ?? 0);
+            const restacks = hhNum(row.restacks, prev.restacks ?? 0);
+            const impressions = hhNum(row.impressions ?? row.views, prev.impressions ?? 0);
+            const totalInteractions = hhNum(row.interactions ?? row.totalInteractions, likes + comments + restacks);
+            return {
+              impressions,
+              totalInteractions,
+              likes,
+              comments,
+              restacks,
+              shares: hhNum(row.shares, prev.shares ?? 0),
+              profileVisits: hhNum(row.profileVisits ?? row.profile_visits, prev.profileVisits ?? 0),
+              linkClicks: hhNum(row.linkClicks ?? row.clicks, prev.linkClicks ?? 0),
+              saves: hhNum(row.saves, prev.saves ?? 0),
+              newFreeSubs: hhNum(row.newFreeSubs ?? row.subs ?? row.subscribers, prev.newFreeSubs ?? 0),
+              newPaidSubs: hhNum(row.newPaidSubs, prev.newPaidSubs ?? 0)
+            };
+          };
+
+          if (existing) {
+            if (hasNoteStats) {
+              if (existing.metrics) hhPushStatSnapshot(existing, "file-import", date);
+              existing.metrics = buildMetrics(existing.metrics || {});
+              existing.status = "published";
+              if (!existing.audience) existing.audience = { unconnected: 0, followers: 0, subscribers: 0 };
+              if (!existing.surfaces) {
+                existing.surfaces = { permalinks: 0, feed: 0, other: 0, profilePage: 0, search: 0, notes: 0, notifications: 0 };
+              }
+            }
+            if (hook) existing.hook = hook;
+            if (body) existing.body = body;
+            if (row.category || row.theme) existing.category = String(row.category || row.theme).trim();
+            if (url) existing.url = url;
+            if (time) existing.time = time;
+            updatedCount++;
+          } else {
+            NOTES_DATA.unshift({
+              id: id || `note-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+              date,
+              time,
+              category: String(row.category || row.theme || "Uncategorised").trim(),
+              hook: hook || (body ? body.slice(0, 60) : "Imported Note"),
+              body,
+              url,
+              status: hasNoteStats ? "published" : "pending_stats",
+              metrics: hasNoteStats ? buildMetrics({}) : null,
+              audience: hasNoteStats ? { unconnected: 0, followers: 0, subscribers: 0 } : null,
+              surfaces: hasNoteStats
+                ? { permalinks: 0, feed: 0, other: 0, profilePage: 0, search: 0, notes: 0, notifications: 0 }
+                : null,
+              statsHistory: []
+            });
+            addedCount++;
+          }
+        }
+      }
+
+      await hhPersistAll();
+      hhRefreshViews();
+      hhCloseModal();
+      const hasSnap = rows.some((r) => hhDetectRowKind(r, forcedKind) === "publication_snapshot");
+      const skipNote = skippedCount > 0 ? `, ${skippedCount} unmatched` : "";
+      hhToast(hasSnap ? "Dashboard snapshot imported & Overview updated!" : `Merged: ${addedCount} added, ${updatedCount} updated${skipNote}`);
+    }
+
+    function hhOpenForm(kind) {
+      if (kind === "note") {
+        hhOpenModal(
+          "Add a Substack Note",
+          `<form id="hh-note-form" class="space-y-3" onsubmit="hhSaveNote(event)">
+            <div class="hh-grid">${hhField("Date", "hh-date", "", "date", new Date().toISOString().slice(0, 10))}${hhField("Time (optional)", "hh-time", "", "time")}${hhField("Theme / category", "hh-category", "e.g. Personal / Hobby experience")}${hhField("Short title / hook", "hh-hook", "What is this Note about?")}</div>
+            <label class="block text-xs font-semibold text-slateMuted">Full Note text<textarea id="hh-body" class="hh-field mt-1" rows="6" required placeholder="Paste the complete Note here"></textarea></label>
+            <label class="block text-xs font-semibold text-slateMuted">Import text or screenshot (optional)<input class="hh-field mt-1" type="file" accept=".txt,.html,.htm,image/*" onchange="hhReadFileInto('hh-body',this)"><span class="font-normal">Text files are read directly; screenshots use on-device OCR when available.</span></label>
+            ${hhField("Substack URL (optional)", "hh-url", "https://substack.com/@...", "url")}
+            <p class="text-xs text-slateMuted">New Notes are saved as pending statistics. Add performance figures later from Update stats.</p>
+            <button class="hh-action hh-primary w-full" type="submit">Save Note</button></form>`
+        );
+      } else if (kind === "article") {
+        hhOpenModal(
+          "Add a newsletter article",
+          `<form id="hh-article-form" class="space-y-3" onsubmit="hhSaveArticle(event)">
+            <div class="hh-grid">${hhField("Publication date", "hh-a-date", "", "date", new Date().toISOString().slice(0, 10))}${hhField("Article / issue number", "hh-num", "22", "number")}${hhField("Article title", "hh-title", "Title")}${hhField("Hobby", "hh-hobby", "e.g. Astrology")}${hhField("Category", "hh-a-cat", "e.g. Creative hobbies")}${hhField("Format", "hh-format", "Review + mini guide")}${hhField("Estimated cost", "hh-cost", "e.g. €20")}${hhField("Article URL (optional)", "hh-a-url", "https://...", "url")}</div>
+            <label class="block text-xs font-semibold text-slateMuted">Full article text<textarea id="hh-a-body" class="hh-field mt-1" rows="8" placeholder="Paste the article text here"></textarea></label>
+            <label class="block text-xs font-semibold text-slateMuted">Import article text or screenshot<input class="hh-field mt-1" type="file" accept=".txt,.html,.htm,image/*" onchange="hhReadFileInto('hh-a-body',this)"><span class="font-normal">Text files are read directly; screenshots use on-device OCR when available.</span></label>
+            <button class="hh-action hh-primary w-full" type="submit">Save article &amp; schedule stats checks</button></form>`
+        );
+      } else if (kind === "note-stats") {
+        const options = NOTES_DATA.map((n) => `<option value="${escapeHTML(n.id)}">${escapeHTML(n.date || "")} · ${escapeHTML(n.hook || "")}</option>`).join("");
+        hhOpenModal(
+          "Update Substack Note statistics",
+          `<form class="space-y-3" onsubmit="hhSaveNoteStats(event)">
+            <label class="block text-xs font-semibold text-slateMuted">Choose Note<select id="hh-stat-note" class="hh-field mt-1">${options}</select></label>
+            <div class="hh-grid">${hhField("Impressions", "hh-ni", "0", "number")}${hhField("Total interactions", "hh-ninter", "0", "number")}${hhField("Likes", "hh-nlikes", "0", "number")}${hhField("Comments", "hh-ncomments", "0", "number")}${hhField("Restacks", "hh-nrestacks", "0", "number")}${hhField("Shares", "hh-nshares", "0", "number")}${hhField("Profile visits", "hh-nprofile", "0", "number")}${hhField("Link clicks", "hh-nclicks", "0", "number")}${hhField("Saves", "hh-nsaves", "0", "number")}${hhField("New free subscribers", "hh-nsubs", "0", "number")}</div>
+            <button class="hh-action hh-primary w-full" type="submit">Save Note statistics</button></form>`
+        );
+      } else if (kind === "stats") {
+        const options = ARTICLES_DATA.map((a) => `<option value="${a.num}">#${a.num} · ${escapeHTML(a.title || "")}</option>`).join("");
+        const firstArt = ARTICLES_DATA[0];
+        const st = firstArt?.latestStats || {};
+        hhOpenModal(
+          "Update article statistics",
+          `<form class="space-y-3" onsubmit="hhSaveStats(event)">
+            <label class="block text-xs font-semibold text-slateMuted">Choose article<select id="hh-stat-article" class="hh-field mt-1" onchange="hhPrefillArticleStatsForm(this.value)">${options}</select></label>
+            <div class="hh-grid">${hhField("Views", "hh-views", "0", "number", st.views ?? 0)}${hhField("Email recipients", "hh-recipients", "0", "number", st.recipients ?? 0)}${hhField("Open rate (%)", "hh-open", "0", "number", st.openRate ?? 0)}${hhField("Likes", "hh-likes", "0", "number", st.likes ?? 0)}${hhField("Comments", "hh-comments", "0", "number", st.comments ?? 0)}${hhField("New subscribers", "hh-subs", "0", "number", st.newSubscribers ?? 0)}</div>
+            ${hhField("Date checked", "hh-check-date", "", "date", st.date || new Date().toISOString().slice(0, 10))}
+            <button class="hh-action hh-primary w-full" type="submit">Save statistics snapshot</button></form>`
+        );
+      }
+    }
+
+    async function hhSaveNote(e) {
+      e.preventDefault();
+      const date = document.getElementById("hh-date").value;
+      const id = "note-" + Date.now();
+      NOTES_DATA.unshift({
+        id,
+        date,
+        time: document.getElementById("hh-time").value || "",
+        category: document.getElementById("hh-category").value || "Uncategorised",
+        hook: document.getElementById("hh-hook").value || "Untitled Note",
+        body: document.getElementById("hh-body").value,
+        url: document.getElementById("hh-url").value,
+        status: "pending_stats",
+        metrics: null,
+        audience: null,
+        surfaces: null,
+        statsHistory: []
+      });
+      await hhPersistAll();
+      hhRefreshViews();
+      hhCloseModal();
+      hhToast("Note saved to your library");
+    }
+
+    async function hhSaveArticle(e) {
+      e.preventDefault();
+      const date = document.getElementById("hh-a-date").value;
+      const num = Number(document.getElementById("hh-num").value) || Math.max(0, ...ARTICLES_DATA.map((a) => Number(a.num) || 0)) + 1;
+      const body = document.getElementById("hh-a-body").value;
+      if (ARTICLES_DATA.some((a) => Number(a.num) === num)) {
+        hhToast("That issue number already exists");
+        return;
+      }
+      const article = {
+        num,
+        date,
+        title: document.getElementById("hh-title").value || "Untitled article",
+        hobby: document.getElementById("hh-hobby").value || "",
+        category: document.getElementById("hh-a-cat").value || "Uncategorised",
+        format: document.getElementById("hh-format").value || "",
+        cost: document.getElementById("hh-cost").value || "",
+        url: document.getElementById("hh-a-url").value || "",
+        body,
+        words: body.trim() ? body.trim().split(/\s+/).length : 0,
+        latestStats: null,
+        statsHistory: []
+      };
+      ARTICLES_DATA.unshift(article);
+      [1, 30, 180].forEach((days, i) => {
+        const due = new Date(date + "T12:00:00");
+        due.setDate(due.getDate() + days);
+        hhReminderItems.push({
+          id: `article-${num}-${days}`,
+          articleNum: num,
+          articleTitle: article.title,
+          kind: ["1-day", "1-month", "6-month"][i],
+          due: due.toISOString().slice(0, 10),
+          done: false
+        });
+      });
+      await hhPersistAll();
+      hhRefreshViews();
+      hhCloseModal();
+      hhToast("Article saved; three stats checks scheduled");
+    }
+
+    async function hhSaveNoteStats(e) {
+      e.preventDefault();
+      const id = document.getElementById("hh-stat-note").value;
+      const n = NOTES_DATA.find((x) => x.id === id);
+      if (!n) return;
+      if (n.metrics) hhPushStatSnapshot(n, "manual-form");
+      const val = (k) => Number(document.getElementById(k).value) || 0;
+      n.metrics = {
+        impressions: val("hh-ni"),
+        totalInteractions: val("hh-ninter"),
+        likes: val("hh-nlikes"),
+        comments: val("hh-ncomments"),
+        restacks: val("hh-nrestacks"),
+        shares: val("hh-nshares"),
+        profileVisits: val("hh-nprofile"),
+        linkClicks: val("hh-nclicks"),
+        saves: val("hh-nsaves"),
+        newFreeSubs: val("hh-nsubs"),
+        newPaidSubs: 0
+      };
+      n.status = "published";
+      if (!n.audience) n.audience = { unconnected: 0, followers: 0, subscribers: 0 };
+      if (!n.surfaces) n.surfaces = { permalinks: 0, feed: 0, other: 0, profilePage: 0, search: 0, notes: 0, notifications: 0 };
+      await hhPersistAll();
+      hhRefreshViews();
+      hhCloseModal();
+      hhToast("Note statistics saved");
+    }
+
+    async function hhReadFileInto(targetId, input) {
+      const file = input.files?.[0];
+      if (!file) return;
+      const target = document.getElementById(targetId);
+      if (!target) return;
+      if (file.type.startsWith("image/")) {
+        if (!window.Tesseract) {
+          hhToast("OCR library unavailable; please paste the text manually");
+          return;
+        }
+        target.value = "Reading screenshot…";
+        try {
+          const result = await Tesseract.recognize(file, "eng");
+          target.value = result.data.text.trim();
+          hhToast("Screenshot text extracted");
+        } catch (err) {
+          target.value = "";
+          hhToast("Could not read screenshot; please paste the text");
+          console.error(err);
+        }
+      } else {
+        const text = await file.text();
+        if (/\.html?$/i.test(file.name)) {
+          const doc = new DOMParser().parseFromString(text, "text/html");
+          target.value = (doc.body?.innerText || doc.documentElement.innerText || "").trim();
+        } else {
+          target.value = text;
+        }
+        hhToast("File text imported");
+      }
+    }
+
+    function hhPrefillArticleStatsForm(numVal) {
+      const a = ARTICLES_DATA.find((x) => Number(x.num) === Number(numVal));
+      const st = a?.latestStats || {};
+      const setVal = (id, v) => { const el = document.getElementById(id); if (el) el.value = v ?? 0; };
+      setVal("hh-views", st.views ?? 0);
+      setVal("hh-recipients", st.recipients ?? 0);
+      setVal("hh-open", st.openRate ?? 0);
+      setVal("hh-likes", st.likes ?? 0);
+      setVal("hh-comments", st.comments ?? 0);
+      setVal("hh-subs", st.newSubscribers ?? 0);
+      const dateEl = document.getElementById("hh-check-date");
+      if (dateEl && st.date) dateEl.value = st.date;
+    }
+
+    async function hhSaveStats(e) {
+      e.preventDefault();
+      const num = Number(document.getElementById("hh-stat-article").value);
+      const a = ARTICLES_DATA.find((x) => Number(x.num) === num);
+      if (!a) return;
+      const snapDate = document.getElementById("hh-check-date").value || new Date().toISOString().slice(0, 10);
+      if (a.latestStats) hhPushStatSnapshot(a, "manual-form", snapDate);
+      const snap = {
+        date: snapDate,
+        views: Number(document.getElementById("hh-views").value) || 0,
+        recipients: Number(document.getElementById("hh-recipients").value) || 0,
+        openRate: Number(String(document.getElementById("hh-open").value || "0").replace(",", ".")) || 0,
+        likes: Number(document.getElementById("hh-likes").value) || 0,
+        comments: Number(document.getElementById("hh-comments").value) || 0,
+        newSubscribers: Number(document.getElementById("hh-subs").value) || 0
+      };
+      a.latestStats = snap;
+      hhReminderItems = hhReminderItems.map((r) => (r.articleNum === num && !r.done && r.due <= snap.date ? { ...r, done: true, completedOn: snap.date } : r));
+      await hhPersistAll();
+      hhRefreshViews();
+      hhCloseModal();
+      hhToast("Statistics snapshot saved");
+    }
+
+    function hhShowReminders() {
+      hhSyncAllArticleReminders();
+      const today = new Date().toISOString().slice(0, 10);
+      const items = hhReminderItems.filter((r) => !r.done).sort((a, b) => a.due.localeCompare(b.due));
+      const rows = items.length
+        ? items
+            .map(
+              (r) =>
+                `<div class="p-3 rounded-xl border border-hairline bg-cream flex items-center justify-between gap-3"><div><div class="text-xs font-bold">${escapeHTML(r.articleTitle)} · ${r.kind}</div><div class="text-[11px] ${r.due < today ? "text-terracotta" : "text-slateMuted"}">Due ${r.due}${r.due < today ? " · overdue" : ""}</div></div><button class="hh-action hh-secondary" onclick="hhMarkReminderDone('${r.id}')">Done</button></div>`
+            )
+            .join("")
+        : '<p class="text-sm text-slateMuted">No outstanding article checks. Add an article to schedule its 1-day, 1-month and 6-month reviews.</p>';
+      hhOpenModal(
+        "Article statistics reminders",
+        `<div class="space-y-2">${rows}<p class="text-xs text-slateMuted pt-2">These reminders are stored in the app and shown here when you open it. They do not yet send push notifications while the app is closed.</p></div>`
+      );
+    }
+
+    async function hhMarkReminderDone(id) {
+      hhReminderItems = hhReminderItems.map((r) => (r.id === id ? { ...r, done: true, completedOn: new Date().toISOString().slice(0, 10) } : r));
+      await hhPersistAll();
+      hhShowReminders();
+    }
+    function hhScheduleArticleReminders(article) {
+      if (!article || !article.date) return;
+      const num = Number(article.num);
+      const base = new Date(`${article.date}T12:00:00`);
+      if (Number.isNaN(base.getTime())) return;
+      const hasStatsAlready = Boolean(article.latestStats);
+      [1, 30, 180].forEach((days, i) => {
+        const id = `article-${num}-${days}`;
+        if (hhReminderItems.some((r) => r.id === id)) return;
+        const dueDate = new Date(base);
+        dueDate.setDate(dueDate.getDate() + days);
+        const dueStr = dueDate.toISOString().slice(0, 10);
+        const kind = ["1-day", "1-month", "6-month"][i];
+        hhReminderItems.push({
+          id,
+          articleNum: num,
+          articleTitle: article.title || `Issue #${num}`,
+          kind,
+          due: dueStr,
+          done: hasStatsAlready && dueStr <= (article.latestStats.date || new Date().toISOString().slice(0, 10))
+        });
+      });
+    }
+
+    function hhSyncAllArticleReminders() {
+      ARTICLES_DATA.forEach((a) => hhScheduleArticleReminders(a));
+      hhUpdateReminderCount();
+    }
+
+    function hhUpdateReminderCount() {
+      const n = hhReminderItems.filter((r) => !r.done).length;
+      const el = document.getElementById("hh-reminder-count");
+      if (el) el.textContent = n ? `(${n})` : "";
+    }
+    function hhRefreshViews() {
+      try {
+        renderOverview();
+        renderNotesAnalytics();
+        renderNotesTable();
+        renderCalendar();
+        renderIdeaBank();
+        renderArticlesSection();
+        renderPlaybook();
+      } catch (e) {
+        console.warn("Some views need refresh after data change", e);
+      }
+    }
+    function hhToast(msg) {
+      const t = document.getElementById("toast");
+      if (!t) return;
+      document.getElementById("toast-msg").textContent = msg;
+      t.classList.remove("opacity-0", "translate-y-2");
+      setTimeout(() => t.classList.add("opacity-0", "translate-y-2"), 2400);
+    }
+    async function hhExportBackup() {
+      const payload = {
+        app: "The Hobby Hopper Studio",
+        version: 1,
+        exportedAt: new Date().toISOString(),
+        notes: NOTES_DATA,
+        articles: ARTICLES_DATA,
+        ideas: IDEA_BANK_DATA,
+        reminders: hhReminderItems,
+        publicationSnapshot: PUBLICATION_SNAPSHOT,
+        publicationHistory: PUBLICATION_HISTORY,
+        subscriberSources: SUBSCRIBER_SOURCES,
+        trafficSources: TRAFFIC_SOURCES
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `hobby-hopper-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      hhToast("Backup exported");
+    }
+    async function hhImportBackup(e) {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        if (!Array.isArray(data.notes) || !Array.isArray(data.articles)) throw new Error("This is not a Hobby Hopper backup");
+        if (!confirm("Restore this backup? It will replace the Notes, articles and reminders currently stored on this device.")) return;
+        hhSetArray(NOTES_DATA, data.notes);
+        hhSetArray(ARTICLES_DATA, data.articles);
+        if (Array.isArray(data.ideas)) hhSetArray(IDEA_BANK_DATA, data.ideas);
+        hhReminderItems = Array.isArray(data.reminders) ? data.reminders : [];
+        if (data.publicationSnapshot) PUBLICATION_SNAPSHOT = data.publicationSnapshot;
+        if (Array.isArray(data.publicationHistory)) PUBLICATION_HISTORY = data.publicationHistory;
+        if (Array.isArray(data.subscriberSources)) hhSetArray(SUBSCRIBER_SOURCES, data.subscriberSources);
+        if (Array.isArray(data.trafficSources)) hhSetArray(TRAFFIC_SOURCES, data.trafficSources);
+        await hhPersistAll();
+        hhRefreshViews();
+        hhToast("Backup restored");
+      } catch (err) {
+        alert("Could not restore backup: " + err.message);
+      } finally {
+        e.target.value = "";
+      }
+    }
+
+    function escapeHTML(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    window.onload = async function () {
+      await hhInitStorage();
+      renderOverview();
+      renderNotesAnalytics();
+      renderNotesTable();
+      renderCalendar();
+      renderIdeaBank();
+      renderArticlesSection();
+      renderPlaybook();
+      hhUpdateReminderCount();
+      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("./sw.js").catch(() => {});
+    };
+  </script>
+</body>
+</html>
