@@ -1,0 +1,12 @@
+{
+  "name": "The Hobby Hopper Studio",
+  "short_name": "Hobby Hopper",
+  "description": "A private, local-first editorial and Substack analytics studio",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#FAF8F5",
+  "theme_color": "#FAF8F5",
+  "icons": []
+}
